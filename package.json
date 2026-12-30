@@ -1,0 +1,21 @@
+{
+  "name": "gaseongbihaeng",
+  "version": "1.0.0",
+  "private": true,
+  "description": "가성비행 - 일본 소도시 교통비 계산기 (Capacitor Android 패키지)",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:assets": "capacitor-assets generate --android --iconBackgroundColor #0f2942 --iconBackgroundColorDark #0f2942 --splashBackgroundColor #0f2942 --splashBackgroundColorDark #112e4b",
+    "android:apk": "cd android && ./gradlew assembleDebug",
+    "android:aab": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "7.6.11"
+  }
+}

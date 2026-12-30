@@ -1,0 +1,8 @@
+{
+  "appId": "com.gaseongbihaeng.app",
+  "appName": "가성비행",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가성비행</title>
+<style>
+:root{
+  --navy:#0f2942; --navy2:#17395b; --navy3:#24507a;
+  --amber:#f6a723; --amber-ink:#5a3a00; --coral:#ff6b57;
+  --bg:#eef2f6; --card:#ffffff; --ink:#152a40; --muted:#5c6d80;
+  --line:#e2e8f0; --soft:#f5f8fb; --ok:#0e7a5f; --ok-bg:#e4f5ef;
+  --warn:#8a5a00; --warn-bg:#fff4d9; --car:#2f7d5b; --car-bg:#e3f3ea;
+  --radius:16px;
+  --font: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%; max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{width:100%; max-width:100%; overflow-x:hidden; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.5; overflow-wrap:anywhere; word-break:break-word}
+button{font-family:inherit}
+a{color:inherit}
+img,svg,canvas,video{max-width:100%}
+.wrap{width:100%; max-width:1040px; margin:0 auto; padding-bottom:calc(28px + env(safe-area-inset-bottom)); overflow-wrap:anywhere}
+
+/* header */
+.app-head{background:linear-gradient(160deg,#0f2942 0%,#17395b 70%,#1d466c 100%); color:#fff; padding:18px 16px 14px; padding-top:calc(18px + env(safe-area-inset-top))}
+.head-row{display:flex; flex-wrap:wrap; align-items:flex-start; gap:6px 10px; justify-content:space-between; min-width:0}
+.head-row>div:first-child{min-width:0; flex:1 1 190px}
+.app-title{margin:0; font-size:clamp(18px,5.2vw,22px); font-weight:800; letter-spacing:-.02em; line-height:1.25; overflow-wrap:anywhere}
+.app-sub{margin:4px 0 0; font-size:13px; color:#bcd0e4; overflow-wrap:anywhere}
+.rate-chip{flex:none; max-width:100%; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:700; white-space:nowrap; margin-top:2px; color:#ffe2a8}
+
+/* nav: island tabs + region chips */
+.nav{background:var(--navy); position:sticky; top:0; z-index:30; padding:8px 0 6px; box-shadow:0 2px 8px rgba(15,41,66,.18); max-width:100%}
+.isl-row{display:flex; gap:6px; overflow-x:auto; max-width:100%; padding:0 10px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.isl-row::-webkit-scrollbar{display:none}
+.isl-row .isl{flex:none; min-height:44px; min-width:0; padding:7px 13px; border-radius:12px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#dbe7f3; font-size:15px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:5px; white-space:nowrap}
+.isl-row .isl .nm{display:inline}
+.isl-row .isl .ie{font-size:15px}
+.isl-row .isl .in{font-size:11px; font-weight:700; opacity:.75; background:rgba(255,255,255,.14); border-radius:999px; padding:1px 6px}
+.isl-row .isl.on{background:linear-gradient(180deg,#ffbe45,#f6a723); color:#3a2600; border-color:transparent}
+.isl-row .isl.on .in{background:rgba(58,38,0,.14); opacity:.9}
+.isl-row .isl:active{transform:scale(.98)}
+.reg-row{display:flex; gap:6px; overflow-x:auto; max-width:100%; padding:2px 10px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.reg-row::-webkit-scrollbar{display:none}
+.rchip{flex:none; min-width:0; max-width:100%; min-height:44px; padding:6px 11px; border-radius:11px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); color:#cfe0f1; font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:5px; white-space:nowrap}
+.rchip .re{font-size:14px}
+.rchip .rc{font-size:10.5px; font-weight:700; color:#9fb8d1; letter-spacing:.02em}
+.rchip.on{background:#fff; color:var(--navy); border-color:#fff}
+.rchip.on .rc{color:#5c6d80}
+.rchip:active{transform:scale(.98)}
+
+.layout{display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding:12px 12px 0; min-width:0; max-width:100%}
+.col-left,.col-right{min-width:0; max-width:100%}
+@media (min-width:880px){
+  .layout{grid-template-columns:390px minmax(0,1fr); align-items:start; padding:16px 16px 0}
+  .col-left{position:sticky; top:118px}
+}
+
+.card{background:var(--card); border-radius:var(--radius); box-shadow:0 1px 2px rgba(15,41,66,.06), 0 6px 18px rgba(15,41,66,.06); padding:14px; min-width:0; max-width:100%; overflow-wrap:anywhere}
+.card h3{margin:0 0 10px; font-size:15px; font-weight:800; letter-spacing:-.01em; overflow-wrap:anywhere}
+.card h3 small{font-weight:600; color:var(--muted); font-size:12px; margin-left:6px}
+
+/* summary */
+.summary{padding:14px}
+.sum-top{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px}
+.badge{display:inline-block; font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:var(--ok-bg); color:var(--ok); white-space:nowrap}
+.badge.isl{background:#e3ebf4; color:#26476b}
+.badge.hub{background:#fff1d6; color:#7a4b00}
+.badge.code{background:var(--soft); color:#41566d}
+.sum-heading h2{margin:0; font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.sum-from{margin:3px 0 8px; font-size:12.5px; color:var(--muted); line-height:1.45}
+.verdict{font-size:clamp(19px,5.4vw,21px); font-weight:800; line-height:1.3; letter-spacing:-.02em; margin:2px 0 4px; overflow-wrap:anywhere}
+.verdict .em{color:#a85d00}
+.verdict.pass .em{color:#a85d00}
+.verdict.single .em{color:#b2432f}
+.verdict.car .em{color:#1d6b4c}
+.verdict-sub{font-size:13px; color:var(--muted); margin:0 0 10px; line-height:1.45}
+.bars{display:grid; gap:9px; margin:8px 0 4px}
+.bar-row{display:grid; gap:3px}
+.bar-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; font-size:12.5px; gap:2px 8px; min-width:0}
+.bar-top .bl{font-weight:700; color:#31465c; min-width:0; flex:1 1 auto; overflow-wrap:anywhere}
+.bar-top b{font-size:14.5px; font-variant-numeric:tabular-nums; white-space:nowrap; max-width:100%; flex:none}
+.bar-top b small{white-space:nowrap}
+.bar-top small{font-weight:600; color:var(--muted); font-size:11.5px}
+.bar-track{height:11px; background:var(--soft); border-radius:999px; overflow:hidden}
+.bar-fill{height:100%; border-radius:999px; transition:width .25s ease}
+.bar-fill.a{background:#8aa3bd}
+.bar-fill.b{background:linear-gradient(90deg,#f6a723,#ffbe45)}
+.bar-fill.c{background:linear-gradient(90deg,#2f7d5b,#58b18a)}
+.bar-row.best .bar-top b{color:#1d6b4c}
+.bar-row.best .bar-fill.b{background:linear-gradient(90deg,#f6a723,#ffcf6b)}
+.bar-row.best .bar-fill.c{background:linear-gradient(90deg,#1d6b4c,#3f9f77)}
+.bar-row.best .bar-fill.a{background:#5f7f9f}
+.bar-row.na .bar-top b{color:#9aabbb}
+.bar-note{font-size:11.5px; color:var(--muted); line-height:1.4}
+.bar-note .win{color:#1d6b4c}
+.breakeven{margin:8px 0 2px; padding:8px 10px; border-radius:11px; background:#eef6f1; color:#1d5238; font-size:12.5px; line-height:1.45}
+.breakeven b{font-weight:800}
+.sum-line{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px; font-size:12.5px; padding:7px 0; border-top:1px dashed var(--line); color:#31465c; min-width:0}
+.sum-line>span{min-width:0; max-width:100%}
+.sum-line>b, .sum-line span:last-child{text-align:right}
+.sum-line b{font-variant-numeric:tabular-nums; color:var(--ink)}
+
+/* controls */
+.ctrl-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0}
+.ctrl-grid>div{min-width:0}
+.ctrl-label{font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px; letter-spacing:.01em}
+.seg{display:flex; gap:6px; flex-wrap:wrap; min-width:0}
+.seg button{flex:1 1 0; min-width:38px; min-height:44px; border-radius:11px; border:1px solid var(--line); background:var(--soft); color:var(--ink); font-size:14.5px; font-weight:700; cursor:pointer; padding:5px 2px; white-space:nowrap}
+.seg button.on{background:var(--navy); border-color:var(--navy); color:#fff}
+.seg button:active{transform:scale(.98)}
+.seg.car-class button{flex:1 1 calc(50% - 3px); min-width:0; max-width:100%; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; padding:7px 9px; text-align:left; white-space:normal}
+.seg.car-class .cn{font-size:14px; line-height:1.25; max-width:100%; overflow-wrap:anywhere}
+.seg.car-class .cs{max-width:100%; overflow-wrap:anywhere}
+.seg.car-class .cn em{font-style:normal; font-size:10px; font-weight:800; padding:1px 5px; border-radius:5px; background:#ffcf6b; color:#3a2600; margin-left:2px}
+.seg.car-class .cs{font-size:11px; font-weight:600; color:var(--muted)}
+.seg.car-class button.on .cs{color:#bcd0e4}
+.seg.car-class button.on .cn em{background:#ffcf6b}
+.rate-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0}
+.rate-row input{flex:1 1 80px; width:auto; min-width:0; max-width:100%; min-height:44px; border-radius:11px; border:1px solid var(--line); background:var(--soft); padding:8px 12px; font-size:17px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; font-family:inherit}
+.rate-row span{font-size:13px; color:var(--muted); white-space:nowrap; flex:none}
+
+/* car panel */
+.car-warn{margin:8px 0 0; padding:8px 10px; border-radius:10px; background:#ffe9e4; color:#9b3a26; font-size:12.5px; font-weight:700}
+.car-note{margin:8px 0 0; padding:8px 10px; border-radius:10px; background:#eef6f1; color:#1d5238; font-size:12.5px}
+.chips{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 8px}
+.chip{min-height:44px; padding:8px 11px; border-radius:11px; border:1px solid var(--line); background:var(--soft); color:#41566d; font-size:12.5px; font-weight:700; cursor:pointer}
+.chip.on{background:var(--car-bg); border-color:#8cc7a9; color:#1d5238}
+.chip:active{transform:scale(.98)}
+.car-inputs{display:grid; grid-template-columns:minmax(0,1fr); gap:9px; margin:8px 0; min-width:0}
+.ci label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px}
+.ci label em{font-style:normal; font-size:10.5px; font-weight:800; color:#2f7d5b; background:var(--car-bg); padding:1px 6px; border-radius:5px; margin-left:4px}
+.ci-row{display:flex; flex-wrap:wrap; align-items:center; gap:7px; min-width:0}
+.ci-row input{flex:1 1 110px; width:auto; min-width:0; max-width:100%; min-height:44px; border-radius:11px; border:1px solid var(--line); background:var(--soft); padding:8px 11px; font-size:16px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; font-family:inherit}
+.ci-hint{font-size:11.5px; color:var(--muted); white-space:nowrap; min-width:0; max-width:100%}
+.mini{min-height:44px; max-width:100%; padding:8px 10px; border-radius:11px; border:1px solid #8cc7a9; background:var(--car-bg); color:#1d5238; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap}
+.car-break{display:grid; gap:0; margin-top:8px; border-top:1px solid var(--line)}
+.cb-row{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 8px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12.5px; color:#31465c; min-width:0}
+.cb-row span{min-width:0; max-width:100%}
+.cb-row b{font-variant-numeric:tabular-nums; white-space:nowrap; max-width:100%; margin-left:auto; text-align:right}
+.cb-row.total{border-bottom:0; font-weight:800; font-size:13.5px; color:var(--ink); padding-top:9px}
+.cb-row.total b{white-space:normal}
+.cb-row.total small{font-weight:600; color:var(--muted); font-size:11.5px}
+.hw-chip{margin:8px 0 0; padding:8px 10px; border-radius:10px; background:#eef2f6; color:#33495f; font-size:12px; line-height:1.45}
+.car-disc{margin:8px 0 0; font-size:11.5px; color:var(--muted); line-height:1.45}
+
+/* checklist */
+.list-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap}
+.list-head h3{margin:0}
+.btn{min-height:44px; padding:9px 12px; border-radius:11px; border:1px solid var(--line); background:var(--soft); color:var(--navy); font-size:13px; font-weight:700; cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.amber{background:var(--amber); border-color:var(--amber); color:var(--amber-ink)}
+.spots{display:grid; gap:8px}
+.spot{display:grid; grid-template-columns:26px minmax(0,1fr); gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--line); border-radius:13px; background:#fff; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .12s ease, border-color .12s ease; min-width:0; max-width:100%}
+.spot>div{min-width:0; max-width:100%}
+.spot.on{background:#fffaf0; border-color:#f2cf8a}
+.spot:active{background:#f3f6fa}
+.spot .box{width:24px; height:24px; margin-top:1px; border-radius:7px; border:2px solid #b9c6d4; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; color:#fff; background:#fff}
+.spot.on .box{background:var(--navy); border-color:var(--navy)}
+.spot-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.daytag{font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; background:#e7eef6; color:#2c4a68; white-space:nowrap}
+.spot-name{font-size:15px; font-weight:700; letter-spacing:-.01em; line-height:1.35; color:var(--ink); min-width:0; overflow-wrap:anywhere}
+.spot-meta{display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:5px; align-items:center; font-size:12.5px; color:var(--muted)}
+.fare{font-weight:700; color:#7a4b00; background:#fff1d6; padding:2px 7px; border-radius:8px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.fare.zero{color:#4a6076; background:var(--soft)}
+.fare.est::after{content:" 추정"; font-weight:600; font-size:11px; color:#9a6b00}
+.share{font-size:11.5px; color:#5c6d80}
+
+/* route */
+.route-list{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.route-list li{display:flex}
+.route-static{flex:1; display:flex; gap:10px; align-items:center; padding:10px 11px; border-radius:11px; background:var(--soft); min-width:0}
+.route-list .num{flex:none; width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.route-list .rt{font-size:14px; font-weight:700; color:var(--ink); min-width:0; overflow-wrap:anywhere}
+.route-day{font-size:12px; font-weight:800; color:#2c4a68; margin:10px 0 4px}
+
+/* passes */
+.pass{display:grid; gap:4px; padding:11px 12px; border:1px solid var(--line); border-radius:13px; background:#fff}
+.pass.best{border-color:#f0c063; background:#fffaf0}
+.pass.dead{background:var(--soft); opacity:.85}
+.pass + .pass{margin-top:8px}
+.pass-top{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 8px; min-width:0}
+.pass-name{font-size:14.5px; font-weight:800; line-height:1.35; min-width:0; flex:1 1 auto; overflow-wrap:anywhere}
+.pass-price{font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; flex:none; max-width:100%}
+.pass-sub{font-size:12px; color:var(--muted); line-height:1.45}
+.pass-res{font-size:12.5px; font-weight:700}
+.pass-res.up{color:var(--ok)}
+.pass-res.down{color:#5c6d80; font-weight:600}
+.pass-res.dead{color:#647689}
+.tag{display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:6px; margin-left:5px; vertical-align:1px}
+.tag.best{background:var(--amber); color:var(--amber-ink)}
+.tag.est{background:var(--warn-bg); color:var(--warn)}
+.tag.dead{background:#e6ebf1; color:#647689}
+.tag.off{background:#eef2f6; color:#71849a}
+
+/* notes */
+.notes{margin:0; padding-left:18px; font-size:13px; color:#354a60; display:grid; gap:4px}
+.notes li::marker{color:#8aa3bd}
+details.src{margin-top:10px; font-size:12.5px; color:var(--muted)}
+details.src summary{cursor:pointer; font-weight:700; color:#2c4a68; padding:12px 0; min-height:44px; display:flex; align-items:center}
+details.src ul{margin:6px 0 0; padding-left:16px; display:grid; grid-template-columns:minmax(0,1fr); gap:3px; word-break:break-all; overflow-wrap:anywhere; min-width:0}
+details.src li{min-width:0}
+details.src a{color:#1c5fa8; word-break:break-all; overflow-wrap:anywhere}
+.disclaimer{margin:12px 4px 0; padding:11px 12px; border-radius:12px; background:#e3eaf2; color:#33495f; font-size:12.5px; line-height:1.5; overflow-wrap:anywhere}
+.foot{margin:10px 4px 0; font-size:11.5px; color:#5c6d80; line-height:1.5; overflow-wrap:anywhere}
+
+/* ---------- 모바일 가로 넘침 방지 (<=600px) ---------- */
+@media (max-width:600px){
+  .app-head{padding:16px 14px 12px; padding-top:calc(16px + env(safe-area-inset-top))}
+  .rate-chip{font-size:12px; padding:5px 9px}
+  .nav{position:static}
+  .isl-row{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; overflow-x:visible; padding:0 8px 6px}
+  .isl-row .isl{position:relative; width:100%; max-width:100%; min-width:0; min-height:44px; flex-direction:column; justify-content:center; gap:0; padding:4px 2px; border-radius:11px; font-size:11.5px; line-height:1.2; letter-spacing:-.04em; white-space:normal; text-align:center}
+  .isl-row .isl .ie{font-size:12px; line-height:1.15}
+  .isl-row .isl .nm{display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .isl-row .isl .in{position:absolute; top:3px; right:3px; font-size:8.5px; line-height:1.4; padding:0 3px}
+  .reg-row{flex-wrap:wrap; overflow-x:visible; gap:4px; padding:2px 8px 6px}
+  .rchip{min-height:34px; padding:4px 8px; gap:4px; border-radius:10px; font-size:12px}
+  .rchip .re,.rchip .rc{display:none}
+  .rchip .rn{overflow:hidden; text-overflow:ellipsis; max-width:100%}
+  .layout{gap:10px; padding:10px 10px 0}
+  .card{padding:12px}
+  .card h3 small{display:inline-block; margin-left:4px}
+  .verdict{font-size:20px}
+  .seg{gap:5px}
+  .seg button{min-width:34px; font-size:14px; padding:5px 2px}
+  .seg.car-class button{flex:1 1 calc(50% - 3px); padding:7px 8px}
+  .chips{gap:6px}
+  .chip{max-width:100%; white-space:normal; text-align:left; line-height:1.3}
+  .spot{padding:10px; gap:8px}
+  .notes{padding-left:16px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app-head">
+    <div class="head-row">
+      <div>
+        <h1 class="app-title">가성비행</h1>
+        <p class="app-sub">일본 소도시 교통비 계산기</p>
+      </div>
+      <div class="rate-chip" id="rateChip">100엔 = 823원</div>
+    </div>
+  </header>
+  <nav class="nav" id="nav" aria-label="권역·지역 선택"></nav>
+  <main class="layout">
+    <div class="col-left"><section id="summary" class="card summary" aria-live="polite"></section></div>
+    <div class="col-right">
+      <section id="controls" class="card" style="margin-bottom:12px"></section>
+      <section id="car" class="card" style="margin-bottom:12px"></section>
+      <section id="list" class="card" style="margin-bottom:12px"></section>
+      <section id="route" class="card" style="margin-bottom:12px"></section>
+      <section id="passes" class="card" style="margin-bottom:12px"></section>
+      <section id="notes" class="card"></section>
+      <p class="disclaimer" id="disclaimer"></p>
+      <p class="foot" id="foot"></p>
+    </div>
+  </main>
+</div>
+<script>
+var DATA_V1 = {
+  rateDefault: 823,
+  regions: [
+    {
+      id: "sapporo", name: "삿포로·오타루", emoji: "❄️", tripDays: 5,
+      blurb: "겨울 4박 5일 — 삿포로 시내 + 오타루 당일 + 조잔케이 1박",
+      spots: [
+        { id: "s1", d: 1, o: 10, name: "메디슨만 스프카레 & 나카지마공원 산책", g: ["s_sub"] },
+        { id: "s2", d: 1, o: 12, name: "나카지마공원·호헤이칸 관람", g: ["s_sub"] },
+        { id: "s3", d: 1, o: 20, name: "미쿠리노 람공장 (스스키노 징기스칸)", g: ["s_sub"] },
+        { id: "s4", d: 1, o: 25, name: "오도리공원 화이트 일루미네이션·시메파르페", g: ["s_sub"] },
+        { id: "s5", d: 2, o: 10, name: "구 홋카이도청 겨울 코스", g: ["s_walk"] },
+        { id: "s6", d: 2, o: 20, name: "기라이토 라멘", g: ["s_sub"] },
+        { id: "s7", d: 2, o: 30, name: "모이와산 로프웨이 야경", g: ["s_tram"] },
+        { id: "s8", d: 2, o: 40, name: "삿포로 중앙시장 조개구이·굴찜", g: ["s_walk"] },
+        { id: "s9", d: 3, o: 10, name: "오타루 니토리미술관", g: ["s_otaru"] },
+        { id: "s10", d: 3, o: 20, name: "오타루 산카쿠시장 해산물 덮밥", g: ["s_otaru"] },
+        { id: "s11", d: 3, o: 30, name: "오타루 오르골당 본관", g: ["s_otaru"] },
+        { id: "s12", d: 3, o: 40, name: "오타루운하 야경·오타루비어", g: ["s_otaru"] },
+        { id: "s13", d: 4, o: 10, name: "삿포로 후시미이나리신사 (도리이 터널)", g: ["s_tram"] },
+        { id: "s14", d: 4, o: 20, name: "조잔케이 翠蝶館 온천 1박", g: ["s_jozankei"] },
+        { id: "s15", d: 5, o: 10, name: "테레비타워 전망대 (오도리공원)", g: ["s_walk"] },
+        { id: "s16", d: 1, o: 5, name: "신치토세 공항 ↔ 삿포로 (JR)", g: ["s_cts"], extra: true }
+      ],
+      groups: {
+        s_sub: { fare: 420, label: "지하철 왕복 420", long: "삿포로 지하철 札幌역↔시내 중심부 왕복 (210×2)", cov: "sapporo_subway" },
+        s_walk: { fare: 0, label: "도보", long: "삿포로역·오도리 도보권", cov: null },
+        s_tram: { fare: 460, label: "시전 왕복 460", long: "삿포로 시전 왕복 (230×2) · 로프웨이·미니케이블 왕복 2,100엔은 별도(패스 대상 아님)", cov: "sapporo_tram" },
+        s_otaru: { fare: 1600, label: "JR 오타루 왕복 1,600", long: "JR 삿포로↔오타루 왕복 (800×2, 2025.4.1 개정)", cov: "jr_hokkaido" },
+        s_jozankei: { fare: 3400, label: "定山渓 버스 왕복 3,400", long: "じょうてつ かっぱライナー 札幌역↔定山渓 왕복 (1,700×2, 온라인 1,460)", cov: "hokkaido_bus" },
+        s_cts: { fare: 2460, label: "JR 공항 왕복 2,460", long: "JR 新千歳空港↔札幌 왕복 (1,230×2)", cov: "jr_hokkaido" }
+      },
+      passes: [
+        { id: "p_sub_wd", name: "삿포로 지하철 전용 1일권 (평일)", short: "地下鉄専用1日乗車券", days: 1, price: 830, covers: ["sapporo_subway"], when: "weekday", note: "지하철 3개 노선 1일 무제한 · 현금 전용 · 평일용 (토·일·공휴일은 도니치카 키프 520엔)" },
+        { id: "p_sub_hol", name: "도니치카 키프 (주말·공휴일·연말연시)", short: "ドニチカキップ", days: 1, price: 520, covers: ["sapporo_subway"], when: "holiday", note: "토·일·공휴일 및 12/29~1/3 지하철 1일 무제한 · 현금 전용" },
+        { id: "p_tram", name: "삿포로 시전 1일권", short: "路面電車1日乗車券", days: 1, price: 570, covers: ["sapporo_tram"], note: "路面電車 전용(지하철·버스 불가) · 모이와산·후시미이나리 방면 시전 왕복 460엔과 비교" },
+        { id: "p_bus_sapporo", name: "중앙버스 札幌 시내 1일권", short: "札幌市内1日乗車券", days: 1, price: 900, covers: [], note: "札幌 시내 노선버스 전용(특수운임 구간) — 定山渓·지하철·JR 불포함이라 이 코스엔 적용 0" },
+        { id: "p_bus_otaru", name: "중앙버스 小樽 시내 1일권", short: "小樽市内1日乗車券", days: 1, price: 800, covers: [], note: "小樽 시내 버스 전용(균일구간 240엔) — JR 삿포로↔오타루 불포함" },
+        { id: "p_welcome", name: "삿포로·오타루 웰컴 패스", short: "Sapporo-Otaru Welcome Pass", days: 1, price: null, sold: false, covers: [], note: "판매 종료 — 2026년 JR北海道 おトクなきっぷ 목록에 없고, 옛 1,700엔 패스는 2017년 무렵 폐지" }
+      ],
+      notes: [
+        "JR 新千歳空港↔札幌 1,230엔 (快速エアポート 最速33분) · JR 札幌↔小樽 800엔 (2025.4.1 개정).",
+        "지하철 운임 210~380엔 · 시전 230엔 · 市電 1일권 570엔.",
+        "모이와산 로프웨이+미니케이블 왕복 2,100엔, 조잔케이 かっぱ라이너 편도 1,700엔(온라인 1,460엔) — 교통패스 대상 아님.",
+        "지하철 1일권은 평일 830엔 / 주말·공휴일·연말연시 520엔으로 가격이 달라 위의 '요일' 선택에 따라 판정합니다."
+      ],
+      sources: [
+        ["札幌市交通局 — 승차권 안내 (지하철 1일권 830/520엔)", "https://www.city.sapporo.jp/st/s109/23564.html"],
+        ["札幌市交通事業振興公社 — 시전 운임·1일권 570엔", "https://www.stsp.or.jp/business/streetcar/price/"],
+        ["じょうてつバス — 定山渓温泉 かっぱライナー 1,700엔", "https://www.jotetsu.co.jp/bus/kappa_liner/"],
+        ["北海道中央バス — 小樽/札幌 시내 1일권 800/900엔", "https://kankou.chuo-bus.co.jp/bus/1day-pass/"],
+        ["札幌もいわ山ロープウェイ — 往復 2,100엔", "https://mt-moiwa.jp/guide/"],
+        ["JR北海道 — 快速エアポート / 공항 페이지", "https://www.jrhokkaido.co.jp/airport/"],
+        ["駅探 — 新千歳空港→札幌 1,230엔 (2026-12-30 조회)", "https://ekitan.com/transit/fare/sf-255/st-200"]
+      ]
+    },
+    {
+      id: "shikoku", name: "시코쿠", emoji: "🍜", tripDays: 5,
+      blurb: "4박 5일 — 다카마쓰 → 마쓰야마 → 우치코·고치 → 도쿠시마(나루토)",
+      spots: [
+        { id: "k1", d: 1, o: 10, name: "다카마쓰공항 도착·사누키 우동 다시 체험", g: ["k_airport"] },
+        { id: "k2", d: 1, o: 15, name: "야마고에 우동 (사누키 우동 성지)", g: ["k_yamagoe"] },
+        { id: "k3", d: 1, o: 20, name: "리쓰린공원 쪽배", g: ["k_kotoden_ritsu"] },
+        { id: "k4", d: 1, o: 30, name: "야지마지 전망대·쿠시도리", g: ["k_kotoden_yashima", "k_yashima_bus"] },
+        { id: "k5", d: 2, o: 10, name: "마쓰야마 로멘덴샤·반스이소", g: ["k_jr_taka_matsu", "k_iyotetsu"] },
+        { id: "k6", d: 2, o: 20, name: "마쓰야마성 천수각 & 봇짱열차", g: ["k_iyotetsu"] },
+        { id: "k7", d: 2, o: 30, name: "도고온센 시계탑·구루링 관람차", g: ["k_iyotetsu"] },
+        { id: "k8", d: 3, o: 10, name: "우치코 마을 당일치기", g: ["k_jr_matsu_uchiko"] },
+        { id: "k9", d: 3, o: 20, name: "고치역·히로메시장·가다랑어 타타키", g: ["k_jr_uchiko_kochi"] },
+        { id: "k10", d: 4, o: 10, name: "카즈라바시 칡덩굴 다리·야엔", g: ["k_jr_kochi_oboke", "k_oboke_bus"] },
+        { id: "k11", d: 4, o: 20, name: "나루토 소용돌이 유람선·오츠카 미술관", g: ["k_jr_oboke_naruto", "k_naruto_bus"] }
+      ],
+      groups: {
+        k_airport: { fare: 1300, label: "공항 리무진 1,300", long: "다카마쓰 공항 리무진버스 高松駅 편도 1,300엔 (2026.10.1 개정)", cov: "sk_bus" },
+        k_yamagoe: { fare: 0, label: "공항 인근(차량)", long: "야마고에 우동 — 공항에서 차(렌터카·택시) 약 15분, 직행 대중교통 드묾", cov: null },
+        k_kotoden_ritsu: { fare: 500, label: "琴電 왕복 500", long: "琴電 高松築港↔栗林公園 왕복 (250×2, 2026.10.1 개정)", cov: "kotoden" },
+        k_kotoden_yashima: { fare: 820, label: "琴電 왕복 820", long: "琴電 高松築港↔琴電屋島 왕복 (410×2, 2026.10.1 개정)", cov: "kotoden" },
+        k_yashima_bus: { fare: 400, label: "屋島 셔틀 왕복 400", long: "屋島山上 샤틀버스 琴電屋島역↔屋島山上 왕복 (200×2) · 高松駅直通便은 편도 600엔", cov: "kagawa_bus" },
+        k_jr_taka_matsu: { fare: 6160, label: "JR 高松→松山 6,160", long: "JR 特急 しおかぜ 高松→松山 편도 (자유석, 승차권 3,960+특급 2,200)", cov: "jr_shikoku" },
+        k_iyotetsu: { fare: 500, label: "伊予鉄 전차 왕복 500", long: "伊予鉄 市内電車 왕복 (현금 250×2, 교통IC 230×2) — 2026.4.1 개정", cov: "iyotetsu" },
+        k_jr_matsu_uchiko: { fare: 850, label: "JR 松山→内子 850", long: "JR 予讃線 松山→内子 편도 (보통열차 850엔, 특급 이용 시 1,610엔)", cov: "jr_shikoku" },
+        k_jr_uchiko_kochi: { fare: 4610, label: "JR 内子→高知 4,610", long: "JR 内子→高知 편도 (특급 이용 4,610엔~)", cov: "jr_shikoku" },
+        k_jr_kochi_oboke: { fare: 2630, label: "JR 高知→大歩危 2,630", long: "JR 特急 南風 高知→大歩危 편도 (자유석 2,630엔)", cov: "jr_shikoku" },
+        k_oboke_bus: { fare: 1340, label: "かずら橋 버스 왕복 1,340", long: "四国交通バス 大歩危駅↔かずら橋夢舞台 왕복 (670×2, 약 590~670엔)", cov: "tokushima_bus" },
+        k_jr_oboke_naruto: { fare: 2310, label: "JR 大歩危→鳴門 2,310", long: "JR 大歩危→鳴門 편도 (Tokushima선 경유)", cov: "jr_shikoku" },
+        k_naruto_bus: { fare: 780, label: "鳴門 버스 왕복 780", long: "徳島バス 鳴門駅↔鳴門公園 왕복 (390×2, 2026.4.1 개정)", cov: "tokushima_bus" }
+      },
+      passes: [
+        { id: "p_shikoku3", name: "ALL SHIKOKU Rail Pass (3일)", short: "オール四国レールパス", days: 3, price: 15000, covers: ["jr_shikoku", "kotoden", "tosaden", "tosa_kuroshio"], note: "2026.12.1 개정: 3일 15,000엔 / 7일 23,000엔만 판매(4·5일권 폐지) · JR四国·土佐くろしお·琴電·とさでん · 2026.3.7부터 伊予鉄 제외, 2026.10.1부터 小豆島 페리·버스 제외 · 지정석 예약 가능" },
+        { id: "p_shikoku7", name: "ALL SHIKOKU Rail Pass (7일)", short: "オール四国レールパス", days: 7, price: 23000, covers: ["jr_shikoku", "kotoden", "tosaden", "tosa_kuroshio"], note: "2026.12.1 개정 7일 23,000엔 · 포함 범위는 3일권과 동일 (伊予鉄 제외)" },
+        { id: "p_kotoden1", name: "ことでん 1日フリーきっぷ", short: "琴電 1日フリー", days: 1, price: 1600, covers: ["kotoden"], note: "琴電 전선 1일 (2026.4.1 개정 1,600엔) · 有人역 종이 승차권" },
+        { id: "p_kotoden24", name: "ことでん 24時間フリーきっぷ (디지털)", short: "琴電 24시간", days: 1, price: 1500, covers: ["kotoden"], note: "연속 24시간 琴電 전선 · 디지털권(QUICKTRIP)" },
+        { id: "p_iyotetsu1", name: "伊予鉄 市内電車·郊外電車 1Dayチケット", short: "伊予鉄 1Day", days: 1, price: 2000, covers: ["iyotetsu"], note: "松山 市内전차+郊外전차 1일 (2026년 기준 2,000엔) · 坊っちゃん열차 별도" }
+      ],
+      notes: [
+        "ALL SHIKOKU Rail Pass는 2026.12.1부터 3일 15,000엔 / 7일 23,000엔(성인)만 판매합니다. 4·5일권은 폐지됐고, 2026.3.7부터 伊予鉄(마쓰야마 시내전차·봇짱열차)이 포함되지 않습니다.",
+        "高松공항 리무진 1,300엔, 屋島 샤틀버스 200엔, 大歩危↔かずら橋 버스 670엔, 鳴門駅↔鳴門公園 버스 390엔 — 모두 패스 대상 아님.",
+        "JR 高松→松山 特急 6,160엔(자유석) · 松山→内子 850엔 · 内子→高知 4,610엔 · 高知→大歩危 2,630엔 · 大歩危→鳴門 2,310엔.",
+        "琴電 운임(2026.10.1 개정): 高松築港→栗林公園 250엔, 高松築港→琴電屋島 410엔."
+      ],
+      sources: [
+        ["JR四国 — ALL SHIKOKU Rail Pass (3일 15,000 / 7일 23,000엔, 2026.12.1~)", "https://shikoku-railwaytrip.com/pass-information/"],
+        ["ことでん — 1日フリーきっぷ 1,600엔", "https://www.kotoden.co.jp/publichtm/kotoden/ticket/free_ticket2019/index.html"],
+        ["ことでん — 高松築港発 運賃表 (2026.10.1 개정)", "https://www.kotoden.co.jp/publichtm/kotoden/fare/fare-eki/101chikko.htm"],
+        ["ことでんバス — 高松空港 리무진 運賃 1,300엔", "https://www.kotoden.co.jp/publichtm/bus/limousine/limousine-fare.html"],
+        ["ことでんバス — 屋島山上 샤틀버스 (운임표 2026.10.1 개정)", "https://www.kotoden.co.jp/publichtm/bus/rosen/yashima/index.html"],
+        ["伊予鉄 — 2026.4.1 운임 개정 (시내전차 250엔)", "https://www.iyotetsu.co.jp/whatsnew/2026/0401.html"],
+        ["駅探 — 高松→松山 6,160엔 (2026-12-30 조회)", "https://ekitan.com/transit/fare/sf-7200/st-7282"],
+        ["駅探 — 松山→内子 850엔 / 内子→高知 / 徳島→鳴門 430엔", "https://ekitan.com/transit/fare/sf-7282/st-7088"]
+      ]
+    },
+    {
+      id: "tottori", name: "돗토리", emoji: "🏜️", tripDays: 4,
+      blurb: "3박 4일 — 돗토리사구 → 우라도메 → 다이센 → 코이야마가타",
+      spots: [
+        { id: "t1", d: 1, o: 10, name: "돗토리사구", g: ["t_sakyu"] },
+        { id: "t2", d: 2, o: 10, name: "알마레·우라도메 해안", g: ["t_uradome"] },
+        { id: "t3", d: 3, o: 10, name: "다이센목장", g: ["t_jr_yonago", "t_daisen_bus"] },
+        { id: "t4", d: 4, o: 10, name: "코이야마가타역 (恋山形)", g: ["t_koi"] }
+      ],
+      groups: {
+        t_sakyu: { fare: 760, label: "砂丘 버스 왕복 760", long: "노선버스 鳥取駅↔鳥取砂丘 왕복 (380×2, 2026.4.1 개정)", cov: "tottori_bus" },
+        t_uradome: { fare: 1380, label: "浦富 버스 왕복 1,380", long: "노선버스 鳥取駅↔浦富海岸口 왕복 (690×2)", cov: "tottori_bus" },
+        t_jr_yonago: { fare: 1690, label: "JR 鳥取→米子 1,690", long: "JR 鳥取→米子 편도 (특급·쾌속)", cov: "jr_west" },
+        t_daisen_bus: { fare: 1600, label: "大山寺 버스 왕복 1,600", long: "米子↔大山寺 버스 왕복 (편도 약 800엔×2) — 공식 운임 미확인 추정치", cov: "tottori_bus", est: true },
+        t_koi: { fare: 900, label: "智頭急行 900", long: "智頭急行 鳥取→恋山形 편도 900엔 (智頭急行은 JR 패스 불포함)", cov: "chizu" }
+      },
+      passes: [
+        { id: "p_tegata", name: "鳥取藩乗放題手形", short: "돗토리번 승방제 수형", days: 3, price: 1800, covers: ["tottori_bus"], note: "鳥取県내 노선버스(日ノ丸·日本交通) + 若桜鉄道 3일 무제한 · 시설 할인 특전 · 1,800엔" },
+        { id: "p_tottori_matsue", name: "JR Tottori-Matsue Pass", short: "鳥取·松江パス", days: 3, price: 4000, covers: ["jr_west"], note: "JR西日本 3일 · 鳥取·島根(松江) 에리어 특급 자유석 포함 · 智頭急行 불포함" },
+        { id: "p_kansai_wide", name: "JR Kansai WIDE Area Pass", short: "関西ワイド", days: 5, price: 12000, covers: ["jr_west"], note: "JR西日本 5일 · 신오사카~오카야마 신칸센·특급·鳥取 포함 · 智頭急行 불포함" },
+        { id: "p_kansai_sanin", name: "JR Kansai-San'in Area Pass", short: "関西·山陰", days: 7, price: 18000, covers: ["jr_west"], note: "JR西日本 7일 · 간사이~산인(鳥取·島根·萩)·오카야마" }
+      ],
+      notes: [
+        "鳥取駅↔鳥取砂丘 노선버스 380엔(약 22분) · 주말·공휴일 한정 루프麒麟獅子버스는 1회 400엔 / 1일 700엔.",
+        "鳥取県내 노선버스가 3일 무제한인 鳥取藩乗放題手形(1,800엔)이 버스 코스의 핵심 패스입니다.",
+        "코이야마가타역은 智頭急行(私鉄) 鳥取→恋山形 900엔 — JR 패스로는 커버되지 않습니다.",
+        "외국인 1,000엔 택시는 2026년 현재 폐지/개편 정황(鳥取市가 'ぐるっと鳥取周遊タクシー' 안내를 새로 게시). 현행 요금·운행은 출발 전 공식 확인 필요.",
+        "돗토리 코스는 렌터카로 이동한 구간이 많아, 대중교통 단품/패스 비교는 참고용입니다."
+      ],
+      sources: [
+        ["鳥取市観光サイト — 鳥取砂丘 버스 380엔 / 루프麒麟獅子 400·700엔", "https://www.torican.jp/feature/busstop"],
+        ["日本交通 — 鳥取藩乗放題手形 1,800엔(3일)", "https://www.nihonkotsu.jp/bus_local/tegata/index.html"],
+        ["JR西日本 — Tottori-Matsue Pass 3일 4,000엔", "https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/tottorimatsue/"],
+        ["JR西日本 — Kansai WIDE Area Pass 5일 12,000엔", "https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_wide/"],
+        ["JR西日本 — Kansai-San'in Area Pass 7일 18,000엔", "https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_sanin/"],
+        ["鳥取市観光サイト — 外国人観光客 サポート (周遊タクシー 안내)", "https://www.torican.jp/spot/detail_1409.html"],
+        ["NAVITIME — 鳥取駅前→浦富海岸口 バス 690엔", "https://www.navitime.co.jp/bustransit/search?orvStationCode=00082165&dnvStationCode=00447915"],
+        ["Yahoo!路線情報 — 鳥取→恋山形 900엔 (2026-12-30 조회)", "https://transit.yahoo.co.jp/search/result?from=%E9%B3%A5%E5%8F%96&to=%E6%81%8B%E5%B1%B1%E5%BD%A2"]
+      ]
+    },
+    {
+      id: "ibaraki", name: "이바라키", emoji: "🌊", tripDays: 4,
+      blurb: "우시쿠·미토 → 히타치오타·나카시 → 다이고·오아라이 → 츠쿠바 (렌터카 전제 코스)",
+      spots: [
+        { id: "i1", d: 1, o: 10, name: "우시쿠대불", g: ["i_jr_tokyo_ushiku", "i_ushiku_bus"] },
+        { id: "i2", d: 1, o: 20, name: "미토역 지자케바", g: ["i_jr_ushiku_mito"] },
+        { id: "i3", d: 2, o: 10, name: "카이라쿠엔", g: ["i_mito_kairakuen"] },
+        { id: "i4", d: 2, o: 20, name: "류진대교 번지점프", g: ["i_ryujin_bus"] },
+        { id: "i5", d: 2, o: 30, name: "기우치양조 소바 (나카시)", g: ["i_kiuchi_bus"] },
+        { id: "i6", d: 3, o: 10, name: "후쿠로다폭포 (다이고)", g: ["i_jr_mito_daigo", "i_daigo_bus"] },
+        { id: "i7", d: 3, o: 20, name: "히타치 해변공원 (미하라시 언덕)", g: ["i_jr_mito_katsuta", "i_katsuta_bus"] },
+        { id: "i8", d: 3, o: 30, name: "아쿠아월드 오아라이", g: ["i_mito_oarai", "i_oarai_bus"] },
+        { id: "i9", d: 3, o: 40, name: "이소사키 신사 (신마이소 도리이)", g: ["i_mito_oarai", "i_oarai_bus"] },
+        { id: "i10", d: 4, o: 10, name: "츠쿠바 우주센터 JAXA", g: ["i_tx_tsukuba", "i_tsukuba_bus"] }
+      ],
+      groups: {
+        i_jr_tokyo_ushiku: { fare: 1034, label: "JR 東京→牛久 1,034", long: "JR 常磐線 東京→牛久 편도 1,034엔 (IC, 2026년 운임)", cov: "jr_east" },
+        i_ushiku_bus: { fare: 680, label: "牛久대불 버스 왕복 680", long: "関東鉄道버스 牛久駅↔牛久大仏 왕복 (편도 약 340엔×2) — 공식 확인 못 한 추정치", cov: "kanto_bus", est: true },
+        i_jr_ushiku_mito: { fare: 1221, label: "JR 牛久→水戸 1,221", long: "JR 常磐線 牛久→水戸 편도 1,221엔", cov: "jr_east" },
+        i_mito_kairakuen: { fare: 540, label: "偕楽園 버스 왕복 540", long: "노선버스 水戸駅↔偕楽園 왕복 (270×2) — 도보 약 15분 가능", cov: "mito_bus" },
+        i_ryujin_bus: { fare: 3000, label: "竜神대교 버스 왕복 3,000", long: "水戸↔竜神大吊橋 버스 왕복 (편도 약 1,500엔×2) — 공식 운임 미확인 추정치", cov: "local_bus", est: true },
+        i_kiuchi_bus: { fare: 1000, label: "기우치양조 접근 1,000", long: "水戸↔기우치양조(那珂市) 버스·택시 왕복 추정", cov: "local_bus", est: true },
+        i_jr_mito_daigo: { fare: 2442, label: "JR 水戸↔常陸大子 2,442", long: "JR 水郡線 水戸↔常陸大子 왕복 (1,221×2)", cov: "jr_east" },
+        i_daigo_bus: { fare: 400, label: "袋田폭포 버스 왕복 400", long: "버스 常陸大子駅↔袋田の滝 왕복 (200×2)", cov: "local_bus" },
+        i_jr_mito_katsuta: { fare: 398, label: "JR 水戸↔勝田 398", long: "JR 常磐線 水戸↔勝田 왕복 (199×2)", cov: "jr_east" },
+        i_katsuta_bus: { fare: 1140, label: "海浜공원 버스 왕복 1,140", long: "버스 勝田駅↔国営ひたち海浜公園 왕복 (570×2)", cov: "local_bus" },
+        i_mito_oarai: { fare: 840, label: "鹿島臨海 水戸↔大洗 840", long: "鹿島臨海鉄道 水戸↔大洗 왕복 (420×2, JR·Tokyo Wide Pass 불포함)", cov: "kashima" },
+        i_oarai_bus: { fare: 600, label: "大洗 버스 왕복 600", long: "大洗駅↔아쿠아월드·이소사키 버스 왕복 추정 (편도 약 300엔×2, 도보 20~25분)", cov: "local_bus", est: true },
+        i_tx_tsukuba: { fare: 1435, label: "TX 東京→つくば 1,435", long: "つくばエクスプレス 秋葉原→つくば + JR 東京→秋葉原 155엔 (편도 1,435엔)", cov: "tx" },
+        i_tsukuba_bus: { fare: 400, label: "JAXA 버스 왕복 400", long: "つくば駅↔筑波宇宙センター 버스 왕복 추정 (편도 약 200엔×2)", cov: "local_bus", est: true }
+      },
+      passes: [
+        { id: "p_tokyo_wide", name: "JR Tokyo Wide Pass", short: "Tokyo Wide Pass", days: 3, price: 16000, covers: ["jr_east"], note: "JR東日本 3일 · 간토+茨城(水戸·大子·勝田·牛久) JR선 전부 · 鹿島臨海鉄道·つくばエクスプレス·버스 불포함 · 외국인 여권" },
+        { id: "p_mito_free", name: "水戸漫遊1日フリーきっぷ", short: "미토漫遊 1일", days: 1, price: 500, covers: ["mito_bus"], note: "水戸駅~偕楽園 왕복 540엔 구간 포함 水戸市내 지정구간 버스 1일 (茨城交通·関東鉄道 공통)" }
+      ],
+      notes: [
+        "이바라키 코스는 렌터카로 이동한 구간이 많아 철도·버스 단품 비교는 참고용입니다.",
+        "JR 東京→牛久 1,034엔 · 牛久→水戸 1,221엔 · 水戸↔常陸大子 1,221엔(편도) · 水戸↔勝田 199엔 · 水戸↔大洗(鹿島臨海) 420엔.",
+        "버스: 勝田駅↔ひたち海浜公園 570엔 · 常陸大子駅↔袋田の滝 200엔 · 水戸駅↔偕楽園 270엔.",
+        "茨城空港 리무진: 東京駅→茨城空港 2,200엔(약 100분) · 水戸駅→茨城空港 1,500엔(약 40분).",
+        "JR Tokyo Wide Pass 16,000엔은 3일권. 이 코스의 JR 이용액(약 5,000엔)만으로는 이득이 안 됩니다(닛코·후지 등 다른 외곽 여행을 겹칠 때 유리)."
+      ],
+      sources: [
+        ["茨城交通 — 水戸漫遊1日フリーきっぷ 500엔 (水戸駅~偕楽園 왕복 540엔)", "http://www.ibako.co.jp/regular/ticket/mito-free.html"],
+        ["茨城空港 — 東京方面 버스 2,200엔", "https://www.ibaraki-airport.net/access/bus/tokyo/"],
+        ["茨城空港 — 水戸方面 버스 1,500엔", "https://www.ibaraki-airport.net/access/bus/mito/"],
+        ["Japan Guide — JR Tokyo Wide Pass 3일 16,000엔 (2026)", "https://www.japan-guide.com/e/e2361_06.html"],
+        ["Yahoo!路線情報 — 東京→牛久 1,034 / 水戸→常陸大子 1,221 / 水戸→勝田 199 / 水戸→大洗 420엔 (2026-12-30 조회)", "https://transit.yahoo.co.jp/"]
+      ]
+    },
+    {
+      id: "kansai", name: "고베·교토", emoji: "⛩️", tripDays: 5,
+      blurb: "고베 2일 + 교토 4일차 — 고베(오이시·아시야) → 한큐로 교토 → 시조·후시미·엔랴쿠지·비와호",
+      spots: [
+        { id: "c1", d: 1, o: 10, name: "고베 오이시역 골목 쿠시카츠", g: ["kk_hanshin_oishi"] },
+        { id: "c2", d: 2, o: 10, name: "고베 동부중앙도매시장 초밥", g: ["kk_hanshin_fukae"] },
+        { id: "c3", d: 2, o: 20, name: "아시야 부촌·아시유 드라이브웨이", g: ["kk_hanshin_ashiya"] },
+        { id: "c4", d: 2, o: 30, name: "교토 시조 카유코지 골목 술집", g: ["kk_hankyu_sannomiya_kyoto"] },
+        { id: "c5", d: 3, o: 10, name: "교토 카라스마 출근길·채소 뷔페 조식", g: ["kk_hankyu_kyoto_local", "kk_subway_kyoto"] },
+        { id: "c6", d: 3, o: 20, name: "가모가와 강변·월계관·후시미 사케 양조장", g: ["kk_keihan_fushimi"] },
+        { id: "c7", d: 3, o: 25, name: "후시미 골목 다다미 장인", g: ["kk_keihan_fushimi"] },
+        { id: "c8", d: 3, o: 30, name: "교토 시조 야경·잇카쿠쥬 철판야키", g: ["kk_walk"] },
+        { id: "c9", d: 4, o: 10, name: "엔랴쿠지·장보고 기념탑 (比叡山)", g: ["kk_jr_sakamoto", "kk_hieizan_cable"] },
+        { id: "c10", d: 4, o: 20, name: "비와호 카타타 마을 페코리노", g: ["kk_jr_katata"] },
+        { id: "c11", d: 5, o: 10, name: "교토국제만화박물관", g: ["kk_walk"] }
+      ],
+      groups: {
+        kk_hanshin_oishi: { fare: 320, label: "阪神 大石 왕복 320", long: "阪神 神戸三宮↔大石 왕복 (160×2)", cov: "hanshin" },
+        kk_hanshin_fukae: { fare: 500, label: "阪神 深江 왕복 500", long: "阪神 神戸三宮↔深江(도매시장 방면) 왕복 (250×2)", cov: "hanshin" },
+        kk_hanshin_ashiya: { fare: 480, label: "阪神/阪急 芦屋 왕복 480", long: "阪神/阪急 神戸三宮↔芦屋 왕복 (240×2)", cov: "hanshin" },
+        kk_hankyu_sannomiya_kyoto: { fare: 640, label: "阪急 三宮→京都 640", long: "阪急 神戸三宮→京都河原町 편도 640엔", cov: "hankyu" },
+        kk_hankyu_kyoto_local: { fare: 340, label: "阪急 河原町↔烏丸 340", long: "阪急 京都河原町↔烏丸 왕복 (170×2)", cov: "hankyu" },
+        kk_subway_kyoto: { fare: 440, label: "교토 지하철 왕복 440", long: "京都市営地下鉄 왕복 (220×2)", cov: "kyoto_subway" },
+        kk_keihan_fushimi: { fare: 640, label: "京阪 伏見 왕복 640", long: "京阪 祇園四条/京都河原町↔中書島(伏見) 왕복 (320×2)", cov: "keihan" },
+        kk_walk: { fare: 0, label: "도보", long: "시조·가와라마치 도보권", cov: null },
+        kk_jr_sakamoto: { fare: 640, label: "JR 坂本 왕복 640", long: "JR 湖西線 京都↔比叡山坂本 왕복 (320×2)", cov: "jr_west" },
+        kk_hieizan_cable: { fare: 1920, label: "坂本케이블 왕복 1,920", long: "比叡山鉄道 坂本ケーブル 왕복 (960×2)", cov: "hieizan_cable" },
+        kk_jr_katata: { fare: 820, label: "JR 堅田 왕복 820", long: "JR 湖西線 京都↔堅田 왕복 (410×2)", cov: "jr_west" }
+      },
+      passes: [
+        { id: "p_hankyu1", name: "阪急1dayパス (디지털)", short: "阪急1dayパス", days: 1, price: 1300, covers: ["hankyu"], note: "阪急電車 전선 1일 (神戸高速線 제외) · 2026년도 디지털권" },
+        { id: "p_hankyu_hanshin1", name: "阪急阪神1dayパス (디지털)", short: "阪急阪神1day", days: 1, price: 1600, covers: ["hankyu", "hanshin"], note: "阪急+阪神+神戸高速 전선 1일 · 2026년도 디지털권" },
+        { id: "p_kr_lite2", name: "Kansai Railway Pass Lite (2일)", short: "関西レイルウェイパスLite", days: 2, price: 5200, covers: ["hanshin", "hankyu", "keihan", "kobe_subway", "osaka_subway", "kintetsu", "nankai", "sanyo"], note: "구 '간사이 쓰루패스'→'関西レイルウェイパス'→2026년 'Lite'로 개편 · 외국인 관광객 전용 · JR·교토 지하철·버스 불포함" },
+        { id: "p_kr_lite3", name: "Kansai Railway Pass Lite (3일)", short: "関西レイルウェイパスLite", days: 3, price: 6500, covers: ["hanshin", "hankyu", "keihan", "kobe_subway", "osaka_subway", "kintetsu", "nankai", "sanyo"], note: "구 간사이 쓰루패스 계열 3일권 · JR·교토 지하철·버스 불포함" },
+        { id: "p_kyoto_bus_subway", name: "교토 지하철·버스 1일권", short: "地下鉄・バス1日券", days: 1, price: 1100, covers: ["kyoto_subway", "kyoto_bus"], note: "京都市営지하철·시버스+京都バス·京阪バス·JR버스 일부 1일 · 구 2일권은 폐지(1일권 2장 교환)" },
+        { id: "p_kyoto_subway", name: "교토 지하철 1일권", short: "地下鉄1日券", days: 1, price: 800, covers: ["kyoto_subway"], note: "京都市営지하철 전선 1일 (220~360엔 구간)" },
+        { id: "p_kansai_mini", name: "JR Kansai Mini Pass (3일)", short: "関西ミニパス", days: 3, price: 3000, covers: ["jr_west"], note: "JR西日本 보통·쾌속만 (신칸센·특급 불가) · 오사카·교토·고베·나라 · JR 간사이 에어리어 패스(1~4일)는 현재 판매 목록에 없음" },
+        { id: "p_kansai_wide", name: "JR Kansai WIDE Area Pass (5일)", short: "関西ワイド", days: 5, price: 12000, covers: ["jr_west"], note: "JR西日本 5일 · 신오사카~오카야마 신칸센·특급 포함" },
+        { id: "p_kansai_sanin", name: "JR Kansai-San'in Area Pass (7일)", short: "関西·山陰", days: 7, price: 18000, covers: ["jr_west"], note: "JR西日本 7일 · 간사이~산인·오카야마" }
+      ],
+      notes: [
+        "교토 시버스 균일 230엔 · 교토 지하철 220~360엔 · 교토 지하철·버스 1일권 1,100엔 · 지하철 1일권 800엔.",
+        "구 関西スルーパス → 関西レイルウェイパス → 2026년 Kansai Railway Pass Lite(2일 5,200 / 3일 6,500엔, 버스·JR·교토 지하철 제외)로 개편되었습니다.",
+        "JR 간사이 에어리어 패스(1~4일)는 2026년 JR西日本 패스 목록에서 빠져(판매 종료) 대신 JR Kansai Mini Pass(3일 3,000엔)가 있습니다.",
+        "한큐 투어리스트 패스(구 1·2일)는 2026년도 한큐 할인승차권 목록에 없어, 디지털 阪急1dayパス 1,300엔 / 阪急阪神1dayパス 1,600엔으로 대체되었습니다(추정).",
+        "아시유 드라이브웨이는 자동차 전용도로라 대중교통으로 갈 수 없습니다. 엔랴쿠지 구간은 렌터카로 이동했습니다."
+      ],
+      sources: [
+        ["阪急電鉄 — 阪急1dayパス 1,300엔 (2026년도)", "https://www.hankyu.co.jp/ticket/otoku/013812.html"],
+        ["阪急電鉄 — 阪急阪神1dayパス 1,600엔 (2026년도)", "https://www.hankyu.co.jp/ticket/otoku/013806.html"],
+        ["Japan Guide — Kansai Railway Pass Lite 2일 5,200 / 3일 6,500엔", "https://www.japan-guide.com/e/e2357_005.html"],
+        ["京都市交通局 — 地下鉄・バス1日券 1,100엔", "https://www.city.kyoto.lg.jp/kotsu/page/0000028378.html"],
+        ["京都市交通局 — 地下鉄1日券 800엔", "https://www.city.kyoto.lg.jp/kotsu/page/0000028376.html"],
+        ["京都市交通局 — 市バス 운임 230엔 / 地下鉄 220~360엔", "https://www.city.kyoto.lg.jp/kotsu/page/0000240682.html"],
+        ["JR西日本 — Kansai WIDE Area Pass 5일 12,000엔", "https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_wide/"],
+        ["Japan Guide — JR Kansai Mini Pass 3일 3,000엔", "https://www.japan-guide.com/e/e2361_kansai_mini.html"],
+        ["Yahoo!路線情報 — 三宮→京都河原町 640 / 京都→堅田 410 / 京都→比叡山坂本 320 / 坂本ケーブル 960엔 (2026-12-30 조회)", "https://transit.yahoo.co.jp/"]
+      ]
+    }
+  ]
+};
+</script>
+<script>
+/* ===================================================================
+   v2 추가 데이터: 한국 직항 일본 소도시 22곳 + 기존 5개 지역 메타/렌터카 보강
+   요금 기준일: 2026-12-30 (KST). est:true 는 공식 확인 못 한 추정치.
+   =================================================================== */
+
+var NEWREGIONS = [
+  /* ---------------- 홋카이도 ---------------- */
+  {
+    id: "hakodate", name: "하코다테", emoji: "🌃", isl: "hokkaido",
+    code: "HKD", from: "인천 · 제주항공 12/1~3/2 매일 (겨울 한정)",
+    blurb: "2박 3일 — 하코다테산 야경 + 모토마치·아사이치 + 고료카쿠 + 유노카와 온천",
+    tripDays: 3,
+    hw: "HEP (홋카이도 고속도로 패스) 4일 7,700엔~ / 경차 6,200엔~ · 삿포로·오타루까지 갈 때 유리",
+    spots: [
+      { id: "h1", d: 1, o: 10, name: "하코다테 공항 ↔ 하코다테역 (공항버스)", g: ["h_airport"], pk: 0 },
+      { id: "h2", d: 1, o: 20, name: "모토마치·카나모리 창고·베이 에리어", g: ["h_tram"], pk: 800 },
+      { id: "h3", d: 1, o: 30, name: "하코다테산 야경·로프웨이", g: ["h_rope"], pk: 500 },
+      { id: "h4", d: 2, o: 10, name: "아사이치·다이몬 요코초", g: ["h_tram"], pk: 1000 },
+      { id: "h5", d: 2, o: 20, name: "고료카쿠·오나카야마 절", g: ["h_tram", "h_goryo_bus"], pk: 500 },
+      { id: "h6", d: 3, o: 10, name: "유노카와 온천·마쓰마에성 터", g: ["h_tram"], pk: 300 }
+    ],
+    groups: {
+      h_airport: { fare: 680, label: "空港버스 왕복 680", long: "函館バス 96계통 函館空港↔函館駅 340엔×2 (약 32분, 5계통 500엔)", cov: "hakodate_bus", km: 20, toll: 0 },
+      h_tram: { fare: 500, label: "시전 왕복 500", long: "函館市電 전선 균일 250엔×2 (추정, 市電1日券 800엔과 비교)", cov: "hakodate_tram", km: 8, toll: 0, est: true },
+      h_rope: { fare: 1800, label: "로프웨이 왕복 1,800", long: "函館山ロープウェイ 왕복 1,800엔(성인, 추정) — 패스 대상 아님", cov: null, km: 10, toll: 0, est: true },
+      h_goryo_bus: { fare: 560, label: "五稜郭 버스 왕복 560", long: "函館バス 函館駅前↔五稜郭公園入口 280엔×2 (약 17분)", cov: "hakodate_bus", km: 6, toll: 0 }
+    },
+    passes: [
+      { id: "p_hako_tram1", name: "函館市電 1일乗車券", short: "市電1日券", days: 1, price: 800, covers: ["hakodate_tram"], note: "函館市電 전선 1일 무제한 (시발~종전, 당일 한정) · 시전 단품 왕복 약 500엔과 비교" },
+      { id: "p_hako_bus1", name: "函館バス 1일乗車券 (カンパス)", short: "カンパス", days: 1, price: 1200, covers: ["hakodate_bus"], note: "函館バス 시내 지정구간 1일 무제한 · 공항버스 포함 여부는 이용 구간 확인" },
+      { id: "p_hako_all1", name: "市電・函館バス 1일乗車券", short: "市電+バス1일", days: 1, price: 1600, covers: ["hakodate_tram", "hakodate_bus"], note: "市電 전선 + 函館バス 지정구간 1일 · 스마트폰 구매 전용(현금 불가)" },
+      { id: "p_hako_all2", name: "市電・函館バス 2일乗車券", short: "市電+バス2일", days: 2, price: 2600, covers: ["hakodate_tram", "hakodate_bus"], note: "市電 전선 + 函館バス 지정구간 연속 2일 · 스마트폰 구매 전용" }
+    ],
+    notes: [
+      "函館空港↔函館駅 버스 340엔(96계통, 약 32분) · 5계통은 500엔(약 41분). 공항↔五稜郭タワー 직행 400엔.",
+      "函館市電 1일券 800엔, 市電+バス 1일券 1,600엔 / 2일券 2,600엔(스마트폰 전용), 函館バス カンパス 1,200엔.",
+      "函館山 로프웨이 왕복 1,800엔은 교통패스 대상이 아닙니다(상세 요금·운휴는 공식 확인).",
+      "인천–하코다테 직항은 제주항공이 2026.12.1~2027.3.2 매일 운항(겨울 한정)이며 11월까지는 운휴입니다."
+    ],
+    sources: [
+      ["函館バス — 函館空港からのアクセス (340~500엔)", "https://hakobus.co.jp/visitors/hub/hakodate-airport/"],
+      ["函館市 — お得な乗車券(市電1日800엔·市電バス1日1,600엔·2日2,600엔)", "https://www.city.hakodate.hokkaido.jp/docs/2014012100977/"],
+      ["DohNa!! — 市電・函館バス乗車券一覧", "https://cstm.dohna.jp/"]
+    ]
+  },
+  {
+    id: "obihiro", name: "오비히로·도카치", emoji: "🐴", isl: "hokkaido",
+    code: "OBO", from: "청주 · 에어로케이 1/1~3/1 일·월·수·금 (2026.12.31까지 운휴)",
+    blurb: "2박 3일 — ばんえい 경마 + 幸福駅 + 十勝川温泉 + 然別湖 (도카치 렌터카 코스)",
+    tripDays: 3,
+    hw: "HEP 4일 7,700엔~ · 도카치 평야는 국도 위주로 고속도로 통행료가 거의 없음",
+    spots: [
+      { id: "ob1", d: 1, o: 10, name: "とかち帯広空港 ↔ 帯広駅 (연락버스)", g: ["ob_airport"], pk: 0 },
+      { id: "ob2", d: 1, o: 20, name: "ばんえい帯広競馬場", g: ["ob_city_bus"], pk: 500 },
+      { id: "ob3", d: 1, o: 30, name: "幸福駅", g: ["ob_kofuku_bus"], pk: 0 },
+      { id: "ob4", d: 2, o: 10, name: "十勝川温泉", g: ["ob_onsen_bus"], pk: 300 },
+      { id: "ob5", d: 2, o: 20, name: "然別湖·然別峡", g: ["ob_shikaribetsu"], pk: 500 }
+    ],
+    groups: {
+      ob_airport: { fare: 2000, label: "空港버스 왕복 2,000", long: "十勝バス とかち帯広空港↔帯広駅 1,000엔×2 (약 38~40분)", cov: null, km: 50, toll: 0 },
+      ob_city_bus: { fare: 800, label: "市内버스 왕복 800", long: "十勝バス 帯広駅↔競馬場前 왕복 (편도 약 400엔, 추정)", cov: "tokachi_bus", km: 12, toll: 0, est: true },
+      ob_kofuku_bus: { fare: 1200, label: "幸福駅 버스 왕복 1,200", long: "十勝バス 帯広駅↔幸福駅 왕복 (추정 · 공항↔幸福駅 400엔)", cov: "tokachi_bus", km: 40, toll: 0, est: true },
+      ob_onsen_bus: { fare: 1000, label: "十勝川온천 버스 왕복 1,000", long: "十勝バス 帯広駅↔十勝川温泉 片道 500엔 ×2", cov: "tokachi_bus", km: 40, toll: 0 },
+      ob_shikaribetsu: { fare: 3000, label: "然別湖 버스 왕복 3,000", long: "然別湖 버스(季節運行) 帯広↔然別湖 왕복 추정", cov: "tokachi_bus", km: 100, toll: 0, est: true }
+    },
+    passes: [],
+    notes: [
+      "とかち帯広空港↔帯広駅 연락버스 1,000엔(약 38~40분) · 幸福駅 경유 400엔.",
+      "도카치 지방에는 이 코스를 커버하는 관광 교통패스가 없어 렌터카가 가장 유리합니다(비교용으로 단품만 표시).",
+      "청주–오비히로 노선은 에어로케이가 2027.1.1~3.1 일·월·수·금 운항하며, 2027.3.2부터 27일까지는 다시 운휴입니다."
+    ],
+    sources: [
+      ["とかち帯広空港 — バスアクセス (帯広駅 1,000엔)", "https://www.hokkaido-airports.com/ja/obihiro/access/bus/"],
+      ["十勝バス — 空港連絡バス時刻表 (2026.12 확인)", "https://www.tokachibus.jp/"]
+    ]
+  },
+
+  /* ---------------- 혼슈 ---------------- */
+  {
+    id: "aomori", name: "아오모리", emoji: "🍎", isl: "honshu",
+    code: "AOJ", from: "인천 · 대한항공 주 5회 (화·목·금·토·일)",
+    blurb: "2박 3일 — 三内丸山遺跡·현립미술관 + 弘前城 + 浅虫温泉",
+    tripDays: 3,
+    hw: "TEP (도호쿠 고속도로 패스) 4일 8,500엔~ / 경차 6,800엔~ · 아오모리현 포함",
+    spots: [
+      { id: "ao1", d: 1, o: 10, name: "青森空港 ↔ 青森駅 (공항버스)", g: ["ao_airport"], pk: 0 },
+      { id: "ao2", d: 1, o: 20, name: "三内丸山遺跡·青森県立美術館", g: ["ao_bus_sannai"], pk: 0 },
+      { id: "ao3", d: 1, o: 30, name: "ねぶたの家 ワ・ラッセ·아오모리 베이 에리어", g: ["ao_walk"], pk: 500 },
+      { id: "ao4", d: 2, o: 10, name: "弘前城·히로사키 공원", g: ["ao_jr_hirosaki"], pk: 500 },
+      { id: "ao5", d: 2, o: 20, name: "浅虫温泉·우미유", g: ["ao_rail_asamushi"], pk: 300 }
+    ],
+    groups: {
+      ao_airport: { fare: 1960, label: "空港버스 왕복 1,960", long: "JRバス東北 青森空港↔青森駅前 980엔×2 (약 35분)", cov: null, km: 26, toll: 0 },
+      ao_bus_sannai: { fare: 1080, label: "三内丸山 버스 왕복 1,080", long: "青森市営バス 青森駅↔三内丸山遺跡(추정 540×2, 17분)", cov: "aomori_bus", km: 10, toll: 0, est: true },
+      ao_walk: { fare: 0, label: "도보", long: "아오모리역·베이 에리어 도보권", cov: null, km: 4, toll: 0 },
+      ao_jr_hirosaki: { fare: 1400, label: "JR 青森↔弘前 왕복 1,400", long: "JR 奥羽本線 青森↔弘前 왕복 (편도 약 700엔, 추정)", cov: "jr_east", km: 70, toll: 0, est: true },
+      ao_rail_asamushi: { fare: 660, label: "青い森 浅虫 왕복 660", long: "青い森鉄道 青森↔浅虫温泉 왕복 (편도 약 330엔, 추정)", cov: "aoimori", km: 30, toll: 0, est: true }
+    },
+    passes: [
+      { id: "p_ao_jreast", name: "JR EAST 패스 (도호쿠·남홋카이도) 6일", short: "JR EAST 패스", days: 6, price: 35000, covers: ["jr_east", "aoimori"], note: "JR東日本 6일 · 도호쿠 전역 + 남홋카이도 · 青い森鉄道 일부 포함(추정) · 6일권이라 3일 코스엔 비경제" }
+    ],
+    notes: [
+      "青森空港↔青森駅 980엔 · 弘前バスターミナル 1,600엔(약 55분).",
+      "青森駅↔三内丸山遺跡 버스, 青森↔弘前 JR 車費는 공식 운임 확인 못 한 추정치(est)입니다.",
+      "아키타·하나마키 등은 한국 직항이 없어 제외했습니다.",
+      "JR EAST 패스 6일 35,000엔은 2026년 시세 추정이며, 공식 판매가를 구매 전 확인하세요."
+    ],
+    sources: [
+      ["青森空港 — 空港連絡バス (青森駅 980엔 / 弘前 1,600엔)", "https://www.aomori-airport.co.jp/access/timetable_bus"],
+      ["JRバス東北 — 青森↔青森空港 (2026.12~2027.2 운임·시각)", "https://www.jrbustohoku.co.jp/route/1/288/"]
+    ]
+  },
+  {
+    id: "sendai", name: "센다이·마쓰시마", emoji: "🏮", isl: "honshu",
+    code: "SDJ", from: "인천 · 아시아나 매일(운휴일 있음) + 제주항공 1/8~ 주3 신규",
+    blurb: "2박 3일 — 센다이성터·즈이호덴 + 마쓰시마 + 아키우 온천",
+    tripDays: 3,
+    hw: "TEP (도호쿠 고속도로 패스) 4일 8,500엔~ / 경차 6,800엔~ · 미야기현 포함",
+    spots: [
+      { id: "sd1", d: 1, o: 10, name: "仙台空港 ↔ 仙台駅 (空港アクセス線)", g: ["sd_airport"], pk: 0 },
+      { id: "sd2", d: 1, o: 20, name: "仙台城跡(青葉城)·瑞鳳殿", g: ["sd_loople"], pk: 500 },
+      { id: "sd3", d: 1, o: 30, name: "牛たん通り·仙台朝市·클리스 로드", g: ["sd_walk"], pk: 0 },
+      { id: "sd4", d: 2, o: 10, name: "松島·瑞巌寺·五大堂", g: ["sd_jr_matsushima"], pk: 0 },
+      { id: "sd5", d: 2, o: 20, name: "秋保温泉·아키우 계곡", g: ["sd_akiu_bus"], pk: 300 }
+    ],
+    groups: {
+      sd_airport: { fare: 1360, label: "空港アクセス線 왕복 1,360", long: "仙台空港アクセス線 仙台空港↔仙台駅 680엔×2 (약 24~28분)", cov: "sendai_access", km: 25, toll: 810 },
+      sd_loople: { fare: 630, label: "るーぷる仙台 1일 630", long: "るーぷる仙台(관광순환버스) 1일권 630엔(추정) · 1회 320엔", cov: "sendai_loople", km: 8, toll: 0, est: true },
+      sd_walk: { fare: 0, label: "도보", long: "仙台역 도보권", cov: null, km: 4, toll: 0 },
+      sd_jr_matsushima: { fare: 840, label: "JR 松島 왕복 840", long: "JR 仙石線 仙台↔松島海岸 왕복 (편도 약 420엔, 추정)", cov: "jr_east", km: 45, toll: 0, est: true },
+      sd_akiu_bus: { fare: 1600, label: "秋保 버스 왕복 1,600", long: "宮城交通バス 仙台↔秋保温泉 왕복 (편도 약 800엔, 추정)", cov: "miyagi_bus", km: 30, toll: 0, est: true }
+    },
+    passes: [
+      { id: "p_sd_marugoto", name: "仙台まるごとパス (2일)", short: "仙台まるごと", days: 2, price: 2930, covers: ["sendai_access", "sendai_loople", "miyagi_bus", "jr_east"], note: "연속 2일 · JR 仙台~松島~山寺~白石, 仙台空港鉄道 전선, るーぷる仙台, 시버스·지하철, 宮城交通 秋保선" }
+    ],
+    notes: [
+      "仙台空港アクセス線 仙台駅 680엔(약 24~28분) · 仙台まるごとパス 2일 2,930엔(2026.3.14 발매분부터).",
+      "るーぷる仙台 1일 630엔, 秋保·松島 단품 운임은 공식 확인 못 한 추정치(est)입니다.",
+      "제주항공 인천–센다이 신규 노선은 2027.1.8부터 주 3회(수·금·일) 운항 예정입니다."
+    ],
+    sources: [
+      ["仙台まるごとパス 공식 — 2,930엔 (2026.3.14~)", "https://sendaitravelpass.jp/"],
+      ["仙台市交通局 — 仙台まるごとパス", "https://www.kotsu.city.sendai.jp/fare/sendai_area_pass/"],
+      ["せんだい旅日和 — 仙台空港アクセス線 680엔", "https://www.sentabi.jp/trafficinfo?slag=trafficinfo"]
+    ]
+  },
+  {
+    id: "niigata", name: "니가타", emoji: "🍚", isl: "honshu",
+    code: "KIJ", from: "인천 · 대한항공 매일",
+    blurb: "2박 3일 — 니가타 시내 + 北方文化博物館 + 弥彦神社 + 月岡温泉",
+    tripDays: 3,
+    hw: "방일객 정액 고속도로 패스 없음 (CEP는 2024.10 판매 종료) → ETC 카드 일반 정산",
+    spots: [
+      { id: "ni1", d: 1, o: 10, name: "新潟空港 ↔ 新潟駅 (리무진버스)", g: ["ni_airport"], pk: 0 },
+      { id: "ni2", d: 1, o: 20, name: "古町·니가타 시내 산책", g: ["ni_city_bus"], pk: 600 },
+      { id: "ni3", d: 2, o: 10, name: "北方文化博物館 (新津)", g: ["ni_jr_niitsu"], pk: 500 },
+      { id: "ni4", d: 2, o: 20, name: "弥彦神社·弥彦山", g: ["ni_jr_yahiko"], pk: 500 },
+      { id: "ni5", d: 3, o: 10, name: "月岡温泉", g: ["ni_bus_tsukioka"], pk: 300 }
+    ],
+    groups: {
+      ni_airport: { fare: 940, label: "空港버스 왕복 940", long: "新潟交通 新潟駅↔新潟空港 470엔×2 (약 25분)", cov: null, km: 16, toll: 0 },
+      ni_city_bus: { fare: 500, label: "시내버스 왕복 500", long: "니가타 시내버스 왕복 추정 (初乗り 약 260엔)", cov: "niigata_bus", km: 8, toll: 0, est: true },
+      ni_jr_niitsu: { fare: 1400, label: "JR+버스 新津 왕복 1,400", long: "JR 信越本線 新潟↔新津 + 버스 왕복 추정", cov: "jr_east", km: 30, toll: 0, est: true },
+      ni_jr_yahiko: { fare: 1700, label: "JR 弥彦 왕복 1,700", long: "JR 越後線 新潟↔弥彦 왕복 (편도 약 850엔, 추정)", cov: "jr_east", km: 56, toll: 0, est: true },
+      ni_bus_tsukioka: { fare: 2200, label: "月岡온천 버스 왕복 2,200", long: "新潟交通 新潟駅↔月岡温泉 왕복 추정", cov: "niigata_bus", km: 30, toll: 0, est: true }
+    },
+    passes: [],
+    notes: [
+      "新潟駅↔新潟空港 리무진 470엔(약 25분, 22분 간격).",
+      "니가타에는 이 코스를 커버하는 방일객 정액 패스가 없습니다(주말 えちごワンデーパス 등 현지용 상품만 있음).",
+      "JR 新潟→新津 340엔 내외, 新潟→弥彦 850엔 내외는 공식 확인 못 한 추정치(est)입니다."
+    ],
+    sources: [
+      ["新潟空港 — バス(新潟駅 470엔·약 25분)", "https://www.niigata-airport.gr.jp/access/bus/?lang=ja"],
+      ["新潟市 — 新潟空港へのアクセス (2026.11 갱신)", "https://www.city.niigata.lg.jp/kurashi/doro/airport/access/kuukouhenoakusesu.html"]
+    ]
+  },
+  {
+    id: "shizuoka", name: "시즈오카·후지", emoji: "🗻", isl: "honshu",
+    code: "FSZ", from: "인천(제주항공 매일 2회) · 부산(에어부산 월·수·토, 1/3~2/28 목·일 추가)",
+    blurb: "3박 4일 — 시즈오카 시내 + 三保の松原 + 富士宮 + 三島 + 河口湖",
+    tripDays: 4,
+    hw: "CEP(중부 고속도로 패스)는 2024.10 판매 종료 → ETC 카드 일반 정산",
+    spots: [
+      { id: "sz1", d: 1, o: 10, name: "静岡空港 ↔ 静岡駅 (공항버스)", g: ["sz_airport"], pk: 0 },
+      { id: "sz2", d: 1, o: 20, name: "시즈오카역·아오바 공원·시내 산책", g: ["sz_walk"], pk: 600 },
+      { id: "sz3", d: 1, o: 30, name: "三保の松原 (세계유산)", g: ["sz_jr_shimizu", "sz_bus_miho"], pk: 0 },
+      { id: "sz4", d: 2, o: 10, name: "富士山本宮浅間大社·富士宮", g: ["sz_jr_fujinomiya", "sz_bus_fujinomiya"], pk: 400 },
+      { id: "sz5", d: 3, o: 10, name: "三嶋大社·三島 산책", g: ["sz_jr_mishima", "sz_bus_mishima"], pk: 500 },
+      { id: "sz6", d: 3, o: 20, name: "河口湖·大石公園 (후지산)", g: ["sz_bus_kawaguchiko"], pk: 500 }
+    ],
+    groups: {
+      sz_airport: { fare: 2400, label: "공항버스 왕복 2,400", long: "しずてつジャストライン 静岡駅↔富士山静岡空港 1,200엔×2 (약 50분)", cov: null, km: 28, toll: 700 },
+      sz_walk: { fare: 0, label: "도보", long: "静岡역·아오바 공원 도보권", cov: null, km: 4, toll: 0 },
+      sz_jr_shimizu: { fare: 460, label: "JR 清水 왕복 460", long: "JR 東海道線 静岡↔清水 왕복 (편도 약 230엔, 추정)", cov: "jr_tokai", km: 24, toll: 0, est: true },
+      sz_bus_miho: { fare: 940, label: "三保松原 버스 왕복 940", long: "しずてつ 清水駅↔世界遺産三保松原 470엔×2 (약 25분)", cov: "shizutetsu_bus", km: 16, toll: 0 },
+      sz_jr_fujinomiya: { fare: 2680, label: "JR 富士宮 왕복 2,680", long: "JR 東海道線+身延線 静岡↔富士宮 왕복 추정", cov: "jr_tokai", km: 60, toll: 1500, est: true },
+      sz_bus_fujinomiya: { fare: 440, label: "浅間大社 버스 왕복 440", long: "富士宮駅↔浅間大社 バス 220엔×2", cov: "shizutetsu_bus", km: 4, toll: 0 },
+      sz_jr_mishima: { fare: 3880, label: "JR 三島 왕복 3,880", long: "JR 東海道線 静岡↔三島 왕복 추정 (在来線)", cov: "jr_tokai", km: 56, toll: 1700, est: true },
+      sz_bus_mishima: { fare: 440, label: "三嶋大社 버스 왕복 440", long: "東海バス 三島駅↔三嶋大社前 220엔×2 (2026.10.1 개정)", cov: "tokai_bus", km: 4, toll: 0 },
+      sz_bus_kawaguchiko: { fare: 5400, label: "三島↔河口湖 버스 왕복 5,400", long: "富士急シティバス 三島·河口湖ライナー 2,700엔×2 (Web 2,500엔, 약 90분)", cov: null, km: 96, toll: 2000 }
+    },
+    passes: [
+      { id: "p_fuji_shizuoka", name: "富士山・静岡エリア周遊きっぷ ミニ (3일)", short: "富士山静岡ミニ", days: 3, price: 6500, covers: ["jr_tokai", "shizutetsu_bus", "tokai_bus", "izuhakone_rail"], note: "연속 3일 · JR 東海道線 熱海~豊橋(自由席)·御殿場線·身延線 富士~下部温泉, 伊豆箱根鉄道, しずてつ 清水駅前~東海大学海洋科学博物館 구간, 東海バス 三島~山中城跡 등 · 외국인 전용 · 신칸센 불포함" },
+      { id: "p_shizu_1day", name: "しずてつ電車・バス 1日乗車券", short: "しずてつ1日", days: 1, price: 1600, covers: ["shizutetsu_bus"], note: "しずてつジャストライン 電車·버스 1일 (정액구간) · 三保松原·清水 구간 포함" }
+    ],
+    notes: [
+      "静岡駅↔静岡空港 버스 1,200엔(약 50분) · 静岡市内 버스 三保松原入口 440엔·世界遺産三保松原 470엔.",
+      "三島駅↔三嶋大社前 220엔(2026.10.1 개정) · 三島↔河口湖 리무진 2,700엔(Web 2,500엔, 2026.5.1 개정).",
+      "富士山・静岡エリア周遊きっぷ ミニ 3일 6,500엔(외국인 전용)은 JR·しずてつ·東海バス·伊豆箱根鉄道·富士急行バス 일부를 커버하지만, 三島↔河口湖 고속버스(富士急シティバス)와 공항버스는 별도입니다.",
+      "JR 구간 운임과 고속도로 통행료는 공식 확인 못 한 추정치(est)입니다."
+    ],
+    sources: [
+      ["富士山静岡空港 — 静岡駅バス 1,200엔", "https://www.mtfuji-shizuokaairport.jp/access/bus-train/shizuokasta01/"],
+      ["Tourist Pass — 富士山・静岡エリア周遊きっぷ ミニ 6,500엔", "https://touristpass.jp/ja/fuji_shizuoka/"],
+      ["富士急シティバス — 三島・河口湖ライナー 2,700엔", "https://www.fujikyucitybus.com/highwaybus/kawaguchiko.html"],
+      ["三島市観光Web — 三島・河口湖ライナー (2026.12)", "https://www.mishima-kankou.com/feature/7488/"],
+      ["富士宮駅 起点運賃表 (2026.12.1 개정)", "https://www.shizuokabus.co.jp/wp-content/uploads/2026/11/fujinomiya20261201.pdf"]
+    ]
+  },
+  {
+    id: "kanazawa", name: "가나자와·호쿠리쿠", emoji: "🍵", isl: "honshu",
+    code: "KMQ", from: "인천 · 대한항공 매일 (고마쓰공항)",
+    blurb: "3박 4일 — 가나자와 시내 + 시라카와고 + 다카야마 (노히버스)",
+    tripDays: 4,
+    hw: "CEP(중부 패스) 판매 종료 → ETC 일반 정산 · 가나자와↔白川郷·高山은 東海北陸道 이용",
+    spots: [
+      { id: "kz1", d: 1, o: 10, name: "小松空港 ↔ 金沢駅 (리무진버스)", g: ["kz_airport"], pk: 0 },
+      { id: "kz2", d: 1, o: 20, name: "近江町市場·가나자와역", g: ["kz_walk"], pk: 1000 },
+      { id: "kz3", d: 1, o: 30, name: "兼六園·金沢城", g: ["kz_city_bus"], pk: 500 },
+      { id: "kz4", d: 2, o: 10, name: "ひがし茶屋街·主計町茶屋街", g: ["kz_city_bus"], pk: 0 },
+      { id: "kz5", d: 2, o: 20, name: "21世紀美術館", g: ["kz_city_bus"], pk: 300 },
+      { id: "kz6", d: 3, o: 10, name: "白川郷 (시라카와고)", g: ["kz_bus_shirakawa"], pk: 500 },
+      { id: "kz7", d: 4, o: 10, name: "高山·산마치", g: ["kz_bus_takayama"], pk: 500 }
+    ],
+    groups: {
+      kz_airport: { fare: 2800, label: "空港리무진 왕복 2,800", long: "北鉄バス 小松空港↔金沢駅西口 1,400엔×2 (2026.8.1 개정, 약 40분)", cov: null, km: 60, toll: 0 },
+      kz_walk: { fare: 0, label: "도보", long: "金沢역·近江町市場 도보권", cov: null, km: 4, toll: 0 },
+      kz_city_bus: { fare: 800, label: "市内1日フリー 800", long: "金沢市内1日フリー乗車券 800엔 (周遊バス 1회 220엔)", cov: "kanazawa_bus", km: 12, toll: 0 },
+      kz_bus_shirakawa: { fare: 2900, label: "金沢→白川郷 2,900", long: "北鉄·濃飛 高速버스 金沢駅西口→白川郷 2,900엔 (2026.12.1 개정, 약 75분)", cov: "nohi_bus", km: 76, toll: 1500 },
+      kz_bus_takayama: { fare: 2900, label: "白川郷→高山 2,900", long: "濃飛·北鉄 高速버스 白川郷→高山濃飛BC 2,900엔 (2026.12.1 개정)", cov: "nohi_bus", km: 51, toll: 1200 }
+    },
+    passes: [
+      { id: "p_takayama_hokuriku", name: "高山・北陸エリア周遊きっぷ (5일)", short: "高山北陸 5일", days: 5, price: 19800, covers: ["nohi_bus", "jr_west", "jr_tokai", "hokuriku_shinkansen"], note: "5일 · 北陸新幹線(敦賀~上越妙高)·特急·보통열차 + 濃飛バス·北鉄バス 金沢~白川郷~高山 + 富山地鉄버스 富山~白川郷 · 지정석 6회 · 외국인 전용" },
+      { id: "p_hokuriku_arch", name: "北陸アーチパス (7일)", short: "北陸アーチ 7일", days: 7, price: 35000, covers: ["jr_west", "jr_east"], note: "7일 · 北陸新幹線·東北/上越新幹線 + JR西·동·IRいしかわ·あいの風·ハピライン·のと鉄道 · 2026.3.14 35,000엔으로 개정 · 白川郷 버스는 불포함" },
+      { id: "p_kanazawa_1day", name: "金沢市内 1日フリー乗車券", short: "金沢1日フリー", days: 1, price: 800, covers: ["kanazawa_bus"], note: "北鉄버스 金沢시내 정액구간 1일 (周遊버스 1회 220엔)" }
+    ],
+    notes: [
+      "小松空港↔金沢駅 리무진 1,400엔(2026.8.1 개정) · 小松駅 310엔.",
+      "金沢→白川郷 2,900엔·白川郷→高山 2,900엔·金沢→高山 4,400엔(2026.12.1 개정, 예약제).",
+      "金沢市内1日フリー 800엔, 城下まち金沢周遊バス 1회 220엔.",
+      "고속도로 통행료·노히버스 외 일부는 추정치(est)이며, 北陸新幹線·特急 이용 시 패스 효과가 달라집니다."
+    ],
+    sources: [
+      ["北陸鉄道 — 小松空港リムジンバス 運賃 1,400엔 (2026.8.1)", "https://www.hokutetsu.co.jp/news/news-12121/"],
+      ["北陸鉄道 — 高山線(白川郷·高山) 運賃 2,900/4,400엔 (2026.12.1)", "https://www.hokutetsu.co.jp/news/news-13451/"],
+      ["JRおでかけネット — 高山・北陸エリア周遊きっぷ 19,800엔", "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=123000274"],
+      ["JRおでかけネット — 北陸アーチパス 35,000엔 (2026.3.14~)", "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=126000196"]
+    ]
+  },
+  {
+    id: "hiroshima", name: "히로시마·미야지마", emoji: "⛩️", isl: "honshu",
+    code: "HIJ", from: "인천(제주항공 매일 2회·대한항공 12/23~ 매일) · 청주(에어로케이 화·목·토·일)",
+    blurb: "3박 4일 — 평화공원 + 미야지마 + 呉 대화미술관 + 오노미치",
+    tripDays: 4,
+    hw: "SEP (산인·세토우치·시코쿠 고속도로 패스) 3일 10,700엔~10일 17,700엔 · 본사고속·도시고속 제외",
+    spots: [
+      { id: "hi1", d: 1, o: 10, name: "広島空港 ↔ 広島駅 (리무진버스)", g: ["hi_airport"], pk: 0 },
+      { id: "hi2", d: 1, o: 20, name: "原爆ドーム·평화기념공원·오코노미무라", g: ["hi_tram"], pk: 600 },
+      { id: "hi3", d: 2, o: 10, name: "宮島·厳島神社", g: ["hi_jr_miyajimaguchi", "hi_ferry", "hi_tax"], pk: 1000 },
+      { id: "hi4", d: 3, o: 10, name: "呉·大和ミュージアム", g: ["hi_jr_kure"], pk: 500 },
+      { id: "hi5", d: 4, o: 10, name: "尾道·千光寺·고양이 골목", g: ["hi_jr_onomichi", "hi_rope_onomichi"], pk: 500 }
+    ],
+    groups: {
+      hi_airport: { fare: 3000, label: "空港리무진 왕복 3,000", long: "広島空港↔広島駅新幹線口 1,500엔×2 (2026.7.1 개정, 약 45~50분)", cov: null, km: 90, toll: 1500 },
+      hi_tram: { fare: 480, label: "広電 전차 왕복 480", long: "広電 広島駅↔原爆ドーム前 240엔×2 (균일 240엔)", cov: "hiroden", km: 8, toll: 0 },
+      hi_jr_miyajimaguchi: { fare: 840, label: "JR 宮島口 왕복 840", long: "JR 山陽本線 広島↔宮島口 420엔×2 (약 27분)", cov: "jr_west", km: 52, toll: 0 },
+      hi_ferry: { fare: 400, label: "フェリー 왕복 400", long: "JR西日本宮島フェリー/松大汽船 宮島口↔宮島 200엔×2 (약 10분)", cov: "miyajima_ferry", km: 0, toll: 0 },
+      hi_tax: { fare: 100, label: "宮島訪問税 100", long: "宮島 입도 시 1회 100엔 (패스 불포함)", cov: null, km: 0, toll: 0 },
+      hi_jr_kure: { fare: 1020, label: "JR 呉 왕복 1,020", long: "JR 呉線快速 広島↔呉 510엔×2 (약 34분)", cov: "jr_west", km: 68, toll: 0 },
+      hi_jr_onomichi: { fare: 2200, label: "JR 尾道 편도 1,100", long: "JR 山陽本線 広島→尾道 편도 약 1,100엔(추정) · 新幹線 이용 시 2,510엔", cov: "jr_west", km: 80, toll: 1300, est: true },
+      hi_rope_onomichi: { fare: 1000, label: "千光寺 로프웨이 왕복 1,000", long: "千光寺山ロープウェイ 왕복 약 1,000엔(추정) — 패스 대상 아님", cov: null, km: 2, toll: 0, est: true }
+    },
+    passes: [
+      { id: "p_hiroshima_yamaguchi", name: "広島・山口エリアパス (5일)", short: "広島・山口 5일", days: 5, price: 15000, covers: ["jr_west", "miyajima_ferry"], note: "5일 · 산요신칸센(新大阪~博多)·특급·보통열차 + JR西日本宮島フェリー · 외국인 전용" },
+      { id: "p_okayama_hiroshima_yamaguchi", name: "岡山・広島・山口エリアパス (5일)", short: "岡山広島山口 5일", days: 5, price: 17000, covers: ["jr_west", "miyajima_ferry"], note: "5일 · 岡山 포함 산요신칸센·특급·보통열차 + 宮島フェリー" },
+      { id: "p_kansai_hiroshima", name: "関西・広島エリアパス (5일)", short: "関西広島 5일", days: 5, price: 17000, covers: ["jr_west", "miyajima_ferry"], note: "5일 · 간사이~히로시마 산요신칸센·특급·보통열차 + 宮島フェリー" },
+      { id: "p_hiroden_1day", name: "広電 一日乗車乗船券", short: "広電1日", days: 1, price: 1000, covers: ["hiroden", "miyajima_ferry"], note: "広電 전차 전선 + 宮島松大汽船 1일 · 宮島訪問税 100엔 포함 · 로프웨이 할인" },
+      { id: "p_hiroden_tram1", name: "広電 電車一日乗車券", short: "広電전차1일", days: 1, price: 700, covers: ["hiroden"], note: "広電 전차 전선 1일 (フェリー·訪問税 불포함)" }
+    ],
+    notes: [
+      "広島空港↔広島駅 리무진 1,500엔(2026.7.1 개정, 약 45~50분) · 宮島까지 버스+JR+페리 2,120엔(+訪問税100).",
+      "広電 전차 균일 240엔 · JR 広島↔宮島口 420엔 · 宮島フェリー 200엔 + 宮島訪問税 100엔 · JR 広島↔呉 510엔.",
+      "JR 패스 3종(5일) 모두 宮島フェリー를 포함하지만 宮島訪問税 100엔은 별도이고, 広電·노면전차는 포함하지 않습니다.",
+      "尾道 JR 운임·千光寺 로프웨이·고속도로 통행료는 추정치(est)입니다."
+    ],
+    sources: [
+      ["JRおでかけネット — 広島・山口エリアパス 15,000엔", "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=125000089"],
+      ["JRおでかけネット — 岡山・広島・山口エリアパス 17,000엔", "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=125000088"],
+      ["広島電鉄 — 一日乗車乗船券 1,000엔", "https://www.hiroden.co.jp/ticket-pass/bargain-tickets/oneday.html"],
+      ["廿日市市 — 宮島エリアへの交通アクセス (フェリー200엔+訪問税100엔)", "https://www.city.hatsukaichi.hiroshima.jp/site/kanko/137462.html"]
+    ]
+  },
+  {
+    id: "okayama", name: "오카야마·구라시키", emoji: "🍑", isl: "honshu",
+    code: "OKJ", from: "인천 · 대한항공 주 4회 (화·수·목·토)",
+    blurb: "2박 3일 — 後楽園·岡山城 + 구라시키 미관지구 + 吉備津神社 + 児島",
+    tripDays: 3,
+    hw: "SEP (산인·세토우치·시코쿠 고속도로 패스) 3일 10,700엔~ · 瀬戸大橋 이용 시 유리",
+    spots: [
+      { id: "ok1", d: 1, o: 10, name: "岡山空港 ↔ 岡山駅 (리무진버스)", g: ["ok_airport"], pk: 0 },
+      { id: "ok2", d: 1, o: 20, name: "後楽園·岡山城", g: ["ok_tram"], pk: 500 },
+      { id: "ok3", d: 2, o: 10, name: "倉敷美観地区·大原美術館", g: ["ok_jr_kurashiki"], pk: 500 },
+      { id: "ok4", d: 2, o: 20, name: "吉備津神社", g: ["ok_jr_kibitsu"], pk: 0 },
+      { id: "ok5", d: 3, o: 10, name: "児島·데님 스트리트", g: ["ok_jr_kojima"], pk: 300 }
+    ],
+    groups: {
+      ok_airport: { fare: 2000, label: "空港리무진 왕복 2,000", long: "岡山桃太郎空港↔岡山駅西口 1,000엔×2 (2025.2.1 개정, 약 30분)", cov: null, km: 36, toll: 0 },
+      ok_tram: { fare: 320, label: "路面전차 왕복 320", long: "岡山電気軌道 岡山駅前↔城下 160엔×2 (2025.10.1 개정)", cov: "okaden_tram", km: 5, toll: 0 },
+      ok_jr_kurashiki: { fare: 660, label: "JR 倉敷 왕복 660", long: "JR 山陽本線 岡山↔倉敷 330엔×2 (약 17분)", cov: "jr_west", km: 32, toll: 0 },
+      ok_jr_kibitsu: { fare: 420, label: "JR 吉備津 왕복 420", long: "JR 桃太郎線 岡山↔吉備津 210엔×2 (약 15분)", cov: "jr_west", km: 18, toll: 0 },
+      ok_jr_kojima: { fare: 1180, label: "JR 児島 왕복 1,180", long: "JR 瀬戸大橋線 岡山↔児島 왕복 추정 (편도 약 590엔)", cov: "jr_west", km: 48, toll: 1200, est: true }
+    },
+    passes: [
+      { id: "p_okayama_hiroshima_yamaguchi", name: "岡山・広島・山口エリアパス (5일)", short: "岡山広島山口 5일", days: 5, price: 17000, covers: ["jr_west"], note: "5일 · 산요신칸센 岡山~博多·특급·보통열차 · 児島(瀬戸大橋線)도 JR 구간 포함" },
+      { id: "p_okaden_1day", name: "路面電車+岡電バス 1日乗車券 (2026年度版)", short: "岡電1日", days: 1, price: 400, covers: ["okaden_tram"], note: "岡山電気軌道 전선 + 岡電バス 일부구간 1일 · 2026.4.1~2027.3.31 판매" }
+    ],
+    notes: [
+      "岡山空港↔岡山駅 리무진 1,000엔(2025.2.1 개정, 약 30분) · 岡山電気軌道 160엔 · 路面전차+버스 1일 400엔.",
+      "JR 岡山↔倉敷 330엔(17분) · 岡山↔吉備津 210엔(15분) · 児島 편도 약 590엔(추정).",
+      "오카야마 직항은 대한항공 주 4회(화·수·목·토) 운항입니다."
+    ],
+    sources: [
+      ["岡山桃太郎空港 — リムジンバス運賃 1,000엔 (2025.2.1~)", "https://www.okayama-airport.org/topics/28275"],
+      ["岡山電気軌道 — 路面電車+岡電バス1日乗車券 400엔 (2026年度)", "https://okayama-kido.co.jp/tram/tram-status-info/post-3248/"],
+      ["JRおでかけネット — 岡山・広島・山口エリアパス 17,000엔", "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=125000088"]
+    ]
+  },
+
+  /* ---------------- 시코쿠 ---------------- */
+  {
+    id: "matsuyama", name: "마쓰야마·도고온천", emoji: "♨️", isl: "shikoku",
+    code: "MYJ", from: "인천(제주항공 매일 2회) · 부산(에어부산 매일) · 청주(에어로케이 1/2~ 주3)",
+    blurb: "2박 3일 — 道後温泉 + 松山城 + 内子 마을",
+    tripDays: 3,
+    hw: "SEP (산인·세토우치·시코쿠 고속도로 패스) 3일 10,700엔~ · 마쓰야마 자동차도 포함",
+    spots: [
+      { id: "my1", d: 1, o: 10, name: "松山空港 ↔ 道後温泉 (리무진버스)", g: ["my_limousine"], pk: 0 },
+      { id: "my2", d: 1, o: 20, name: "道後温泉 본관·하이카라 상점가", g: ["my_tram"], pk: 500 },
+      { id: "my3", d: 2, o: 10, name: "松山城·로프웨이", g: ["my_tram", "my_rope"], pk: 500 },
+      { id: "my4", d: 2, o: 20, name: "内子 마을·오하나야 화극장", g: ["my_jr_uchiko"], pk: 500 },
+      { id: "my5", d: 3, o: 10, name: "石手寺·道後 하이카라 거리", g: ["my_walk"], pk: 0 }
+    ],
+    groups: {
+      my_limousine: { fare: 2400, label: "空港리무진 왕복 2,400", long: "伊予鉄バス 松山空港↔道後温泉駅前 1,200엔×2 (현금, IC 1,180엔, 약 40분)", cov: null, km: 24, toll: 0 },
+      my_tram: { fare: 500, label: "市内전차 왕복 500", long: "伊予鉄 市内電車 道後温泉↔大街道 등 250엔×2 (현금, 2026.4.1 개정)", cov: "iyotetsu", km: 6, toll: 0 },
+      my_rope: { fare: 1040, label: "松山城 로프웨이 왕복 1,040", long: "松山城ロープウェイ·リフト 왕복 약 1,040엔(추정) — 패스 대상 아님", cov: null, km: 2, toll: 0, est: true },
+      my_jr_uchiko: { fare: 1700, label: "JR 内子 왕복 1,700", long: "JR 予讃線 松山↔内子 850엔×2 (보통열차, 특급 1,610엔×2)", cov: "jr_shikoku", km: 70, toll: 600 },
+      my_walk: { fare: 0, label: "도보", long: "道後温泉 도보권", cov: null, km: 4, toll: 0 }
+    },
+    passes: [
+      { id: "p_shikoku3", name: "ALL SHIKOKU Rail Pass (3일)", short: "올시코쿠 3일", days: 3, price: 15000, covers: ["jr_shikoku"], note: "2026.12.1 개정 3일 15,000엔 · JR四国·土佐くろしお·琴電·とさでん · 2026.3.7부터 伊予鉄 제외" },
+      { id: "p_shikoku7", name: "ALL SHIKOKU Rail Pass (7일)", short: "올시코쿠 7일", days: 7, price: 23000, covers: ["jr_shikoku"], note: "2026.12.1 개정 7일 23,000엔 · 포함 범위는 3일권과 동일" },
+      { id: "p_iyotetsu_1day", name: "伊予鉄 市内電車·郊外電車 1Dayチケット", short: "伊予鉄 1Day", days: 1, price: 2000, covers: ["iyotetsu"], note: "松山 市内전차+郊外전차 1일 · 2026년 기준 2,000엔" }
+    ],
+    notes: [
+      "松山空港↔道後温泉 리무진 1,200엔(IC 1,180엔, 약 40분) · 伊予鉄 市内電車 250엔(현금).",
+      "JR 松山→内子 850엔(보통) · 특급 이용 시 1,610엔.",
+      "ALL SHIKOKU Rail Pass는 2026.12.1부터 3일 15,000엔/7일 23,000엔으로, 伊予鉄(市内전차)은 제외됩니다.",
+      "松山城 로프웨이·고속도로 통행료는 추정치(est)입니다."
+    ],
+    sources: [
+      ["伊予鉄 — 松山空港リムジンバス 運賃 1,200엔", "https://www.iyotetsu.co.jp/railbus/limousine/airport/"],
+      ["伊予鉄 — 道後までのアクセス (市内電車 250엔)", "http://www.iyotetsu.co.jp/railbus/guide/dogo.html"],
+      ["JR四国 — ALL SHIKOKU Rail Pass 3일 15,000/7일 23,000엔", "https://shikoku-railwaytrip.com/pass-information/"]
+    ]
+  },
+  {
+    id: "tokushima", name: "도쿠시마·나루토", emoji: "🌀", isl: "shikoku",
+    code: "TKS", from: "인천 · 이스타항공 주 3회 (화·목·토)",
+    blurb: "2박 3일 — 鳴門 소용돌이·오츠카 미술관 + 眉山 + 祖谷 카즈라바시",
+    tripDays: 3,
+    hw: "SEP (산인·세토우치·시코쿠 고속도로 패스) 3일 10,700엔~ · 도쿠시마 자동차도 포함",
+    spots: [
+      { id: "tk1", d: 1, o: 10, name: "徳島空港 ↔ 徳島駅 (리무진버스)", g: ["tk_airport_bus"], pk: 0 },
+      { id: "tk2", d: 1, o: 20, name: "鳴門公園·鳴門の渦潮 (관조선)", g: ["tk_bus_naruto", "tk_boat"], pk: 500 },
+      { id: "tk3", d: 1, o: 30, name: "大塚国際美術館", g: ["tk_bus_otsuka"], pk: 500 },
+      { id: "tk4", d: 2, o: 10, name: "眉山ロープウェイ·阿波おどり会館", g: ["tk_rope"], pk: 500 },
+      { id: "tk5", d: 3, o: 10, name: "祖谷·かずら橋·小便小僧", g: ["tk_bus_iya"], pk: 500 }
+    ],
+    groups: {
+      tk_airport_bus: { fare: 1600, label: "空港리무진 왕복 1,600", long: "徳島バス 徳島空港↔徳島駅前 800엔×2 (현금·券売機 1,000엔, 2026.12.1 개정, 약 30분)", cov: null, km: 26, toll: 0 },
+      tk_bus_naruto: { fare: 1500, label: "鳴門公園 버스 편도 750", long: "徳島バス 空港↔鳴門公園 편도 약 730엔(추정, 약 35분)", cov: "tokushima_bus", km: 40, toll: 0, est: true },
+      tk_boat: { fare: 1800, label: "관조선 1,800", long: "鳴門 관조선(渦潮선) 편도/왕복 약 1,800엔(추정) — 패스 대상 아님", cov: null, km: 0, toll: 0, est: true },
+      tk_bus_otsuka: { fare: 580, label: "大塚미술관 버스 편도 580", long: "徳島バス 空港→大塚国際美術館 580엔 (약 36분)", cov: "tokushima_bus", km: 25, toll: 0 },
+      tk_rope: { fare: 1100, label: "眉山 로프웨이 왕복 1,100", long: "眉山ロープウェイ 왕복 약 1,100엔(추정) — 패스 대상 아님", cov: null, km: 2, toll: 0, est: true },
+      tk_bus_iya: { fare: 3000, label: "祖谷 버스 왕복 3,000", long: "徳島バス 徳島駅↔かずら橋 왕복 추정 (季節便)", cov: "tokushima_bus", km: 160, toll: 1100, est: true }
+    },
+    passes: [
+      { id: "p_shikoku3", name: "ALL SHIKOKU Rail Pass (3일)", short: "올시코쿠 3일", days: 3, price: 15000, covers: ["jr_shikoku"], note: "2026.12.1 개정 3일 15,000엔 · JR四国·琴電·とさでん · 이 코스(버스 중심)는 커버 구간이 거의 없음" }
+    ],
+    notes: [
+      "徳島空港↔徳島駅 리무진 800엔(차내 IC·터치 결제, 현금 1,000엔, 약 30분) · 空港→大塚国際美術館 580엔.",
+      "鳴門 관조선·眉山 로프웨이·祖谷 버스·공항↔鳴門 운임은 추정치(est)입니다.",
+      "이 코스는 버스 중심이라 ALL SHIKOKU Rail Pass는 효과가 거의 없고 렌터카가 유리합니다."
+    ],
+    sources: [
+      ["徳島阿波おどり空港 — リムジンバス (800/1,000엔)", "https://www.tokushima-airport.co.jp/access/limousine/"],
+      ["徳島バス — 空港バス運賃表 (2026.12.1 개정)", "https://www.tokubus.co.jp/airportbus"],
+      ["タビヤス — 徳島空港アクセス 路線バス 580/540엔", "https://tabi-yasu.com/tokushima-airport-tokushima-access/"]
+    ]
+  },
+
+  /* ---------------- 규슈 ---------------- */
+  {
+    id: "fukuoka", name: "후쿠오카·다자이후", emoji: "🍜", isl: "kyushu", hub: true,
+    code: "FUK", from: "인천·부산 등 다수 항공사 매일 (허브 공항)",
+    blurb: "2박 3일 — 하카타·나카스 + 오호리공원·모모치 + 다자이후",
+    tripDays: 3,
+    hw: "KEP (규슈 고속도로 패스) 2일 6,200엔~10일 23,800엔 · 2027.3.31 판매 종료 예정 · 후쿠오카 도시고속도로 제외",
+    spots: [
+      { id: "fk1", d: 1, o: 10, name: "福岡空港 ↔ 博多駅 (지하철)", g: ["fk_airport"], pk: 0 },
+      { id: "fk2", d: 1, o: 20, name: "キャナルシティ·博多·라멘 거리", g: ["fk_walk"], pk: 600 },
+      { id: "fk3", d: 1, o: 30, name: "中洲 야타이·나카스 강변", g: ["fk_walk"], pk: 0 },
+      { id: "fk4", d: 2, o: 10, name: "大濠公園·福岡タワー(모모치)", g: ["fk_subway"], pk: 500 },
+      { id: "fk5", d: 2, o: 20, name: "太宰府天満宮·스구모리 신사", g: ["fk_subway", "fk_train_dazaifu"], pk: 500 }
+    ],
+    groups: {
+      fk_airport: { fare: 520, label: "지하철 공항 왕복 520", long: "福岡市地下鉄 福岡空港↔博多 260엔×2 (약 5분)", cov: "fukuoka_subway", km: 8, toll: 0 },
+      fk_walk: { fare: 0, label: "도보", long: "하카타역·캐널시티·나카스 도보권", cov: null, km: 4, toll: 0 },
+      fk_subway: { fare: 520, label: "지하철 왕복 520", long: "福岡市地下鉄 博多↔大濠公園/天神 260엔×2", cov: "fukuoka_subway", km: 12, toll: 0 },
+      fk_train_dazaifu: { fare: 960, label: "西鉄 太宰府 왕복 960", long: "西鉄電車 西鉄福岡(天神)↔太宰府 480엔×2 (2026.4.1 개정, 약 25~30분)", cov: "nishitetsu", km: 36, toll: 0 }
+    },
+    passes: [
+      { id: "p_fukuoka_subway1", name: "福岡市地下鉄 1日乗車券", short: "후쿠오카 지하철1일", days: 1, price: 640, covers: ["fukuoka_subway"], note: "지하철 전선 1일 (空港線·箱崎線·七隈線) · 3회 탑승부터 이득" },
+      { id: "p_jr_kyushu_north3", name: "JR Kyushu Rail Pass (북큐슈 3일)", short: "JR큐슈 북부 3일", days: 3, price: 15000, covers: ["jr_kyushu"], note: "3일 · 후쿠오카·사가·나가사키·구마모토·벳푸·유후인 · 博多~小倉 신칸센 불포함" },
+      { id: "p_sunq_north3", name: "SUNQ 패스 (북부큐슈+시모노세키 3일, 디지털)", short: "SUNQ 북부 3일", days: 3, price: 10000, covers: ["sunq_bus"], note: "3일 디지털 10,000엔(종이 12,000엔) · 큐슈 북부 고속·노선버스" }
+    ],
+    notes: [
+      "福岡空港↔博多·天神 지하철 260엔(약 5~11분) · 地下鉄1日乗車券 640엔.",
+      "西鉄 天神↔太宰府 480엔(2026.4.1 개정, 약 25~30분) · 太宰府直行버스 旅人 博多 800엔·공항 700엔.",
+      "795·西鉄버스는 JR큐슈 레일패스·SUNQ 패스 대상 여부가 노선마다 다릅니다."
+    ],
+    sources: [
+      ["福岡市地下鉄 — 1日乗車券 640엔", "https://subway.city.fukuoka.lg.jp/fare/card/oneday.php?lan=ja"],
+      ["福岡市地下鉄 — 普通券 運賃表 (260엔 등)", "https://subway.city.fukuoka.lg.jp/fare/futuken/"],
+      ["西鉄 — 鉄道運賃改定 (2026.4.1, 天神~太宰府 480엔)", "http://www.nishitetsu.jp/train/2026_unchin-kaitei-ninka/"],
+      ["JR九州 — JR KYUSHU RAIL PASS (북큐슈 3일 15,000엔)", "https://www.jrkyushu.co.jp/english/railpass/railpass.html"]
+    ]
+  },
+  {
+    id: "kitakyushu", name: "기타큐슈·모지코", emoji: "🚢", isl: "kyushu",
+    code: "KKJ", from: "인천(진에어 매일) · 청주(에어로케이 매일)",
+    blurb: "2박 3일 — 모지코 레트로 + 小倉城·旦過市場 + 皿倉山 야경",
+    tripDays: 3,
+    hw: "KEP 2일 6,200엔~ · 北九州都市高速·関門橋(本州 구간)는 KEP 제외",
+    spots: [
+      { id: "kt1", d: 1, o: 10, name: "北九州空港 ↔ 小倉駅 (에어포트버스)", g: ["kt_airport"], pk: 0 },
+      { id: "kt2", d: 1, o: 20, name: "小倉城·旦過市場·魚町", g: ["kt_walk"], pk: 600 },
+      { id: "kt3", d: 2, o: 10, name: "門司港レトロ·旧門司三井倶楽部", g: ["kt_jr_mojiko"], pk: 500 },
+      { id: "kt4", d: 2, o: 20, name: "皿倉山 전망대 (케이블카)", g: ["kt_cable"], pk: 500 },
+      { id: "kt5", d: 3, o: 10, name: "門司港→関門海峡·和布刈神社", g: ["kt_jr_mojiko"], pk: 300 }
+    ],
+    groups: {
+      kt_airport: { fare: 1400, label: "空港버스 왕복 1,400", long: "西鉄バス北九州 北九州空港↔小倉駅バスセンター 700엔×2 (약 35~40분)", cov: null, km: 50, toll: 0 },
+      kt_walk: { fare: 0, label: "도보", long: "小倉역·旦過市場 도보권", cov: null, km: 4, toll: 0 },
+      kt_jr_mojiko: { fare: 560, label: "JR 門司港 왕복 560", long: "JR 鹿児島本線 小倉↔門司港 왕복 (편도 약 280엔, 추정)", cov: "jr_kyushu", km: 24, toll: 0, est: true },
+      kt_cable: { fare: 1230, label: "皿倉山 케이블카 왕복 1,230", long: "皿倉山ケーブルカー+スロープカー 왕복 약 1,230엔(추정) — 패스 대상 아님", cov: null, km: 10, toll: 0, est: true }
+    },
+    passes: [
+      { id: "p_jr_kyushu_north3", name: "JR Kyushu Rail Pass (북큐슈 3일)", short: "JR큐슈 북부 3일", days: 3, price: 15000, covers: ["jr_kyushu"], note: "3일 · 규슈 신칸센 博多~熊本·특급·보통열차 · 博多~小倉 신칸센 불포함" }
+    ],
+    notes: [
+      "北九州空港↔小倉駅 에어포트버스 700엔(약 35~40분) · 朽網駅 500엔 전후.",
+      "JR 小倉↔門司港 약 280엔(추정) · 皿倉山 케이블카 왕복 약 1,230엔(추정).",
+      "기타큐슈空港은 대한항공도 2027.2.1~3.27 인천 노선 정기성 전세기 매일 운항 예정입니다."
+    ],
+    sources: [
+      ["北九州空港 — エアポートバス時刻表 (小倉駅 700엔, 겨울 다이아 2026.10.25~2027.3.27)", "https://www.kitakyu-air.jp/pdf/TimetableFlightAccess_a3_print_ja.pdf"],
+      ["西鉄バス北九州 — 北九州空港リムジンバス 運賃表", "https://nishitetsu-ktq.jp/image/airport/kokura.pdf"]
+    ]
+  },
+  {
+    id: "saga", name: "사가·우레시노", emoji: "♨️", isl: "kyushu",
+    code: "HSG", from: "인천 · 트리니티항공 주 4회 (월·수·금·일)",
+    blurb: "2박 3일 — 우레시노 온천 + 祐徳稲荷神社 + 吉野ヶ里 + 武雄温泉",
+    tripDays: 3,
+    hw: "KEP 2일 6,200엔~ · 長崎自動車道·西九州道 포함",
+    spots: [
+      { id: "sg1", d: 1, o: 10, name: "佐賀空港 ↔ 佐賀駅 (アクセスバス)", g: ["sg_airport"], pk: 0 },
+      { id: "sg2", d: 1, o: 20, name: "佐賀城本丸歴史館·佐賀 시내", g: ["sg_walk"], pk: 500 },
+      { id: "sg3", d: 2, o: 10, name: "吉野ヶ里歴史公園", g: ["sg_jr_yoshinogari"], pk: 500 },
+      { id: "sg4", d: 2, o: 20, name: "武雄温泉·武雄神社", g: ["sg_jr_takeo"], pk: 300 },
+      { id: "sg5", d: 3, o: 10, name: "嬉野温泉·우레시노 온천가", g: ["sg_jr_takeo", "sg_bus_ureshino"], pk: 300 },
+      { id: "sg6", d: 3, o: 20, name: "祐徳稲荷神社", g: ["sg_bus_yutoku"], pk: 500 }
+    ],
+    groups: {
+      sg_airport: { fare: 1200, label: "空港버스 왕복 1,200", long: "佐賀市営バス 佐賀空港↔佐賀駅バスセンター 600엔×2 (약 30~35분)", cov: null, km: 26, toll: 0 },
+      sg_walk: { fare: 0, label: "도보", long: "佐賀駅 도보권", cov: null, km: 4, toll: 0 },
+      sg_jr_yoshinogari: { fare: 680, label: "JR 吉野ヶ里 왕복 680", long: "JR 長崎本線 佐賀↔吉野ヶ里公園 왕복 (편도 약 340엔)", cov: "jr_kyushu", km: 22, toll: 0 },
+      sg_jr_takeo: { fare: 1400, label: "JR 武雄温泉 왕복 1,400", long: "JR 佐世保線 佐賀↔武雄温泉 왕복 추정 (편도 약 700엔)", cov: "jr_kyushu", km: 60, toll: 0, est: true },
+      sg_bus_ureshino: { fare: 1600, label: "嬉野 버스 왕복 1,600", long: "武雄温泉↔嬉野温泉 버스 왕복 추정", cov: "sunq_bus", km: 24, toll: 0, est: true },
+      sg_bus_yutoku: { fare: 1600, label: "祐徳稲荷 버스 왕복 1,600", long: "佐賀駅↔祐徳稲荷神社 버스 왕복 추정", cov: "sunq_bus", km: 50, toll: 0, est: true }
+    },
+    passes: [
+      { id: "p_jr_kyushu_north3", name: "JR Kyushu Rail Pass (북큐슈 3일)", short: "JR큐슈 북부 3일", days: 3, price: 15000, covers: ["jr_kyushu"], note: "3일 · 사가·나가사키·구마모토·벳푸·유후인 · 사가駅 커버" },
+      { id: "p_sunq_north3", name: "SUNQ 패스 (북부큐슈+시모노세키 3일, 디지털)", short: "SUNQ 북부 3일", days: 3, price: 10000, covers: ["sunq_bus"], note: "3일 디지털 10,000엔 · 큐슈 북부 고속·노선버스 (佑徳진자·우레시노 버스 포함)" }
+    ],
+    notes: [
+      "佐賀空港↔佐賀駅 버스 600엔(약 30~35분) · 2WAY 티켓 1,100엔(2회분).",
+      "JR 佐賀↔吉野ヶ里公園 약 340엔 · 武雄温泉·佑徳진자·우레시노 버스 운임은 추정치(est)입니다.",
+      "트리니티항공 인천–사가 노선은 주 4회(월·수·금·일), 1/7~2/27 매일 운항입니다."
+    ],
+    sources: [
+      ["あそぼーさが — 九州佐賀国際空港からJR佐賀駅 600엔", "https://www.asobo-saga.jp/access/others/"],
+      ["佐賀県 — アクセスバスの運行時刻 (2026.12.24 갱신)", "https://www.pref.saga.lg.jp/airport/kiji00312854/index.html"],
+      ["ena — 佐賀空港アクセス 600엔", "https://kokunai.ena.travel/kokunai/air/airport_topics/hsg/access/"]
+    ]
+  },
+  {
+    id: "kumamoto", name: "구마모토·아소", emoji: "🏯", isl: "kyushu",
+    code: "KMJ", from: "인천(트리니티·대한항공 매일) · 부산(이스타 매일) · 청주(에어로케이 월·수·금)",
+    blurb: "3박 4일 — 熊本城·水前寺 + 아소산·草千里",
+    tripDays: 4,
+    hw: "KEP 2일 6,200엔~ · 九州自動車道·阿蘇くまもと空港線 포함",
+    spots: [
+      { id: "km1", d: 1, o: 10, name: "阿蘇くまもと空港 ↔ 熊本駅 (리무진버스)", g: ["km_airport"], pk: 0 },
+      { id: "km2", d: 1, o: 20, name: "熊本城·桜の馬場 城彩苑", g: ["km_tram"], pk: 500 },
+      { id: "km3", d: 1, o: 30, name: "水前寺成趣園", g: ["km_tram"], pk: 300 },
+      { id: "km4", d: 2, o: 10, name: "阿蘇山·草千里ヶ浜", g: ["km_jr_aso", "km_bus_asosan"], pk: 500 },
+      { id: "km5", d: 3, o: 10, name: "熊本駅·사쿠라마치 쇼핑", g: ["km_walk"], pk: 500 }
+    ],
+    groups: {
+      km_airport: { fare: 2800, label: "空港리무진 왕복 2,800", long: "九州産交バス 阿蘇くまもと空港↔熊本駅 1,400엔×2 (2026.8.1 개정, 약 40분)", cov: null, km: 36, toll: 1100 },
+      km_tram: { fare: 460, label: "시전 왕복 460", long: "熊本市電 熊本駅↔熊本城·市役所前 230엔×2 (추정)", cov: "kumamoto_tram", km: 6, toll: 0, est: true },
+      km_jr_aso: { fare: 2280, label: "JR 阿蘇 왕복 2,280", long: "JR 豊肥本線 熊本↔阿蘇 왕복 추정 (편도 약 1,140엔)", cov: "jr_kyushu", km: 90, toll: 1800, est: true },
+      km_bus_asosan: { fare: 2000, label: "阿蘇山上 버스 왕복 2,000", long: "産交バス 阿蘇駅前↔阿蘇山上ターミナル 1,000엔×2 (2026.7.1)", cov: "kyushu_sanko_bus", km: 30, toll: 0 },
+      km_walk: { fare: 0, label: "도보", long: "熊本역·사쿠라마치 도보권", cov: null, km: 4, toll: 0 }
+    },
+    passes: [
+      { id: "p_kumamoto_tram1", name: "熊本市電 1日乗車券 (모바일)", short: "熊本市電1일", days: 1, price: 500, covers: ["kumamoto_tram"], note: "모바일 500엔(종이 700엔) · 市電 전선 1일" },
+      { id: "p_wakuwaku1", name: "わくわく1dayパス 区間指定①", short: "わくわく1day", days: 1, price: 900, covers: ["kumamoto_tram", "kumamoto_bus"], note: "市電全線 + 電鉄電車·버스 일부 구간 1일 (구간①)" },
+      { id: "p_jr_kyushu_north3", name: "JR Kyushu Rail Pass (북큐슈 3일)", short: "JR큐슈 북부 3일", days: 3, price: 15000, covers: ["jr_kyushu"], note: "3일 · 규슈 신칸센 博多~熊本·특급·보통열차 (豊肥本線 포함)" },
+      { id: "p_sunq_all3", name: "SUNQ 패스 (전큐슈+시모노세키 3일, 디지털)", short: "SUNQ 전큐슈 3일", days: 3, price: 12000, covers: ["kyushu_sanko_bus", "sunq_bus"], note: "3일 디지털 12,000엔(종이 14,000엔) · 큐슈 고속·노선버스 대부분" }
+    ],
+    notes: [
+      "阿蘇くまもと空港↔熊本駅 리무진 1,400엔(2026.8.1 개정, 약 40분).",
+      "阿蘇山上 버스 阿蘇駅前↔阿蘇山上 1,000엔(편도) · 熊本市電 1일 500엔(모바일).",
+      "熊本↔阿蘇 JR 운임·시전 단품·고속도로 통행료는 추정치(est)입니다."
+    ],
+    sources: [
+      ["産交バス — 阿蘇くまもと空港リムジンバス 1,400엔 (2026.8.1)", "https://www.sankobus.jp/bus/ap-limousine/jikoku/"],
+      ["九州産交バス — 2026.8.1 空港リムジンバス運賃改定 1,200→1,400엔", "https://www.kyusanko.co.jp/news-group/pdf/2026/0611_bs.pdf"],
+      ["産交バス — あそちほ号 運賃表 阿蘇駅前↔阿蘇山上 1,000엔", "https://www.sankobus.jp/busportal/wp-content/uploads/tariff-asochiho-20260701.pdf"],
+      ["熊本市交通局 — 市電1日乗車券 500엔(모바일)", "https://www.kotsu-kumamoto.jp/kihon/pub/Detail.aspx?c_id=66&id=1433"]
+    ]
+  },
+  {
+    id: "oita", name: "오이타·벳푸·유후인", emoji: "♨️", isl: "kyushu",
+    code: "OIT", from: "인천 · 제주항공 매일 + 대한항공 주 4회 (월·수·금·일)",
+    blurb: "2박 3일 — 벳푸 지옥순례 + 유후인 긴린코 호수",
+    tripDays: 3,
+    hw: "KEP 2일 6,200엔~ · 大分自動車道 포함",
+    spots: [
+      { id: "oi1", d: 1, o: 10, name: "大分空港 ↔ 別府駅 (공항버스)", g: ["oi_airport_beppu"], pk: 0 },
+      { id: "oi2", d: 1, o: 20, name: "海地獄 등 벳푸 지옥순례", g: ["oi_bus_kannawa"], pk: 500 },
+      { id: "oi3", d: 1, o: 30, name: "鉄輪 온천·蒸し湯", g: ["oi_bus_kannawa"], pk: 500 },
+      { id: "oi4", d: 2, o: 10, name: "由布院·金鱗湖", g: ["oi_jr_yufuin"], pk: 0 },
+      { id: "oi5", d: 2, o: 20, name: "由布院 유노히라 거리·마루키?", g: ["oi_walk"], pk: 500 }
+    ],
+    groups: {
+      oi_airport_beppu: { fare: 3200, label: "空港버스 別府 왕복 3,200", long: "大分交通 등 大分空港↔別府駅 1,600엔×2 (약 53분) · 由布院 2,000엔", cov: null, km: 80, toll: 1100 },
+      oi_bus_kannawa: { fare: 660, label: "鉄輪 버스 왕복 660", long: "亀の井バス 別府駅↔鉄輪 왕복 (편도 약 330엔, 추정)", cov: "sunq_bus", km: 10, toll: 0, est: true },
+      oi_jr_yufuin: { fare: 3540, label: "JR 由布院 왕복 3,540", long: "JR 特急ゆふ 別府↔由布院 自由席 1,770엔×2 (지정석 2,300엔×2)", cov: "jr_kyushu", km: 50, toll: 1200 },
+      oi_walk: { fare: 0, label: "도보", long: "由布院역·유노히라 거리 도보권", cov: null, km: 4, toll: 0 }
+    },
+    passes: [
+      { id: "p_jr_kyushu_north3", name: "JR Kyushu Rail Pass (북큐슈 3일)", short: "JR큐슈 북부 3일", days: 3, price: 15000, covers: ["jr_kyushu"], note: "3일 · 特急ゆふ·ソニック 포함 · 博多~小倉 신칸센 불포함" },
+      { id: "p_sunq_north3", name: "SUNQ 패스 (북부큐슈+시모노세키 3일, 디지털)", short: "SUNQ 북부 3일", days: 3, price: 10000, covers: ["sunq_bus"], note: "3일 디지털 10,000엔 · 別府·鉄輪 노선버스, 高速버스 포함 · 空港버스 일부 포함" }
+    ],
+    notes: [
+      "大分空港↔別府駅 1,600엔(약 53분) · 由布院 2,000엔(약 55분).",
+      "JR 特急ゆふ 別府↔由布院 自由席 1,770엔 · 지정석 2,300엔 (2026.10 기준).",
+      "鉄輪 버스·고속도로 통행료는 추정치(est)입니다."
+    ],
+    sources: [
+      ["大分空港 — アクセス (別府 1,600엔·由布院 2,000엔)", "https://www.oita-airport.jp/access/"],
+      ["JR九州 — 特急ゆふ 料金表 由布院~別府 2,300엔(지정석)", "https://jr-group.jp/yufu-ryokin/"],
+      ["JR九州 — 特急ソニック 博多~別府 6,380엔(자유석)", "https://jr-group.jp/sonic-ryokin/"]
+    ]
+  },
+  {
+    id: "miyazaki", name: "미야자키·아오시마", emoji: "🌴", isl: "kyushu",
+    code: "KMI", from: "인천 · 아시아나항공 매일 (12/18부터)",
+    blurb: "2박 3일 — 青島·日南海岸 + 飫肥 + 高千穂",
+    tripDays: 3,
+    hw: "KEP 2일 6,200엔~ · 宮崎自動車道·東九州自動車道 포함",
+    spots: [
+      { id: "mi1", d: 1, o: 10, name: "宮崎空港 ↔ 宮崎駅 (連絡버스)", g: ["mi_airport"], pk: 0 },
+      { id: "mi2", d: 1, o: 20, name: "青島·青島神社", g: ["mi_jr_aoshima"], pk: 500 },
+      { id: "mi3", d: 1, o: 30, name: "宮崎神宮·宮崎 시내", g: ["mi_walk"], pk: 500 },
+      { id: "mi4", d: 2, o: 10, name: "飫肥城下町·日南海岸", g: ["mi_bus_obi"], pk: 500 },
+      { id: "mi5", d: 3, o: 10, name: "高千穂峡·高千穂神社", g: ["mi_bus_takachiho"], pk: 500 }
+    ],
+    groups: {
+      mi_airport: { fare: 1060, label: "空港버스 왕복 1,060", long: "宮崎交通 宮崎空港↔宮崎駅 530엔×2 (약 25~30분; 宮交シティ 340엔)", cov: null, km: 12, toll: 0 },
+      mi_jr_aoshima: { fare: 740, label: "JR 青島 왕복 740", long: "JR 日南線 宮崎↔青島 왕복 추정 (편도 약 370엔)", cov: "jr_kyushu", km: 24, toll: 0, est: true },
+      mi_walk: { fare: 0, label: "도보", long: "宮崎역·시내 도보권", cov: null, km: 4, toll: 0 },
+      mi_bus_obi: { fare: 4140, label: "飫肥 버스 왕복 4,140", long: "宮崎交通 宮崎空港↔飫肥 2,070엔×2 (약 1시간 41분)", cov: "sunq_bus", km: 90, toll: 0 },
+      mi_bus_takachiho: { fare: 5600, label: "高千穂 버스 왕복 5,600", long: "宮崎交通 宮崎↔高千穂 왕복 추정 (편도 약 2,800엔)", cov: "sunq_bus", km: 180, toll: 1500, est: true }
+    },
+    passes: [
+      { id: "p_jr_kyushu_south3", name: "JR Kyushu Rail Pass (남부큐슈 3일)", short: "JR큐슈 남부 3일", days: 3, price: 12000, covers: ["jr_kyushu"], note: "3일 · 구마모토~가고시마 신칸센·미야자키·오이타 · 하카타는 범위 밖" },
+      { id: "p_sunq_all3", name: "SUNQ 패스 (전큐슈+시모노세키 3일, 디지털)", short: "SUNQ 전큐슈 3일", days: 3, price: 12000, covers: ["sunq_bus"], note: "3일 디지털 12,000엔 · 宮崎交通 버스 포함" }
+    ],
+    notes: [
+      "宮崎空港↔宮崎駅 버스 530엔(약 25~30분) · 宮交シティ 340엔 · 飫肥 2,070엔(약 1시간 41분).",
+      "JR 宮崎↔青島·高千穂 버스 운임은 추정치(est)입니다.",
+      "아오시마·니치난 등 미야자키 남부 렌터카 이동이 유리합니다."
+    ],
+    sources: [
+      ["宮崎交通 — 宮崎空港連絡バス 運賃 (宮崎駅 530엔·飫肥 2,070엔)", "https://www.miyakoh.co.jp/rosen/airport.html"],
+      ["宮崎ブーゲンビリア空港 — バスで行く", "https://www.miyazaki-airport.co.jp/access/bus"]
+    ]
+  },
+  {
+    id: "kagoshima", name: "가고시마·사쿠라지마", emoji: "🌋", isl: "kyushu",
+    code: "KOJ", from: "인천(대한항공·제주항공·이스타 매일) · 부산(에어부산·제주항공)",
+    blurb: "2박 3일 — 사쿠라지마 + 仙巌園 + 天文館 + 指宿",
+    tripDays: 3,
+    hw: "KEP 2일 6,200엔~ · 九州自動車道·指宿スカイライン(무료) 포함",
+    spots: [
+      { id: "kg1", d: 1, o: 10, name: "鹿児島空港 ↔ 鹿児島中央駅 (리무진)", g: ["kg_airport"], pk: 0 },
+      { id: "kg2", d: 1, o: 20, name: "天文館·니시혼칸·가고시마 시내", g: ["kg_tram"], pk: 600 },
+      { id: "kg3", d: 2, o: 10, name: "仙巌園·尚古集成館", g: ["kg_cityview"], pk: 500 },
+      { id: "kg4", d: 2, o: 20, name: "桜島·湯之平展望所", g: ["kg_ferry", "kg_bus_sakura"], pk: 500 },
+      { id: "kg5", d: 3, o: 10, name: "指宿·사라쿠 온천", g: ["kg_jr_ibushi"], pk: 500 }
+    ],
+    groups: {
+      kg_airport: { fare: 3000, label: "空港리무진 왕복 3,000", long: "南国交通·鹿児島交通 鹿児島空港↔鹿児島中央駅 1,500엔×2 (2026.4.1, 약 40분)", cov: null, km: 80, toll: 1100 },
+      kg_tram: { fare: 340, label: "시전 왕복 340", long: "鹿児島市電 鹿児島中央駅↔天文館 170엔×2 (추정)", cov: "kagoshima_tram", km: 6, toll: 0, est: true },
+      kg_cityview: { fare: 600, label: "カゴシマシティビュー 1일 600", long: "관광순환버스 カゴシマシティビュー 1일권 약 600엔(추정)", cov: "kagoshima_cityview", km: 8, toll: 0, est: true },
+      kg_ferry: { fare: 500, label: "桜島페리 왕복 500", long: "桜島フェリー 鹿児島港↔桜島 250엔×2 (추정; 차량 선적 별도)", cov: "sakurajima_ferry", km: 0, toll: 0, est: true },
+      kg_bus_sakura: { fare: 500, label: "桜島バス 왕복 500", long: "桜島 우회버스 桜島港↔湯之平展望所 왕복 약 500엔(추정)", cov: "sunq_bus", km: 16, toll: 0, est: true },
+      kg_jr_ibushi: { fare: 4200, label: "JR 指宿 왕복 4,200", long: "JR 指宿枕崎線 鹿児島中央↔指宿 特急 自由席 약 2,100엔×2(추정)", cov: "jr_kyushu", km: 100, toll: 0, est: true }
+    },
+    passes: [
+      { id: "p_jr_kyushu_south3", name: "JR Kyushu Rail Pass (남부큐슈 3일)", short: "JR큐슈 남부 3일", days: 3, price: 12000, covers: ["jr_kyushu"], note: "3일 · 구마모토~가고시마 신칸센·특급·보통열차(指宿 포함) · 하카타·후쿠오카 불포함" },
+      { id: "p_sunq_all3", name: "SUNQ 패스 (전큐슈+시모노세키 3일, 디지털)", short: "SUNQ 전큐슈 3일", days: 3, price: 12000, covers: ["sunq_bus"], note: "3일 디지털 12,000엔 · 桜島 우회버스 포함, 桜島フェリー 포함(일부)" },
+      { id: "p_kagoshima_tram1", name: "鹿児島市電 1日乗車券", short: "鹿児島市電1일", days: 1, price: 600, covers: ["kagoshima_tram"], note: "市電 전선 1일 약 600엔(추정)" }
+    ],
+    notes: [
+      "鹿児島空港↔鹿児島中央駅 리무진 1,500엔(2026.4.1, 약 40분).",
+      "桜島フェリー 250엔 전후·桜島 우회버스·市電·指宿 JR·카고시마 시티뷰는 추정치(est)입니다.",
+      "렌터카로 桜島에 갈 경우 페리 차량 선적비(별도)가 추가됩니다."
+    ],
+    sources: [
+      ["南国交通 — 鹿児島空港連絡バス 鹿児島中央駅 1,500엔 (2026.4.1)", "https://nangoku-kotsu.com/ashuttle/kagoshima/"],
+      ["鹿児島交通 — 2026.4.1 空港連絡バス 1,500엔", "https://www.iwasaki-corp.com/kagoshima_kotsu/wp-content/uploads/sites/8/2026/03/c16c2f22aac3ebece7691b796fdf466f.pdf"]
+    ]
+  },
+  {
+    id: "nagasaki", name: "나가사키·운젠", emoji: "⛪", isl: "kyushu",
+    code: "NGS", from: "인천 · 대한항공 주 4회 (월·화·목·토) · 부산 에어부산 1/5~2/28 부정기",
+    blurb: "2박 3일 — 평화공원 + 出島·그라버정원 + 稲佐山 야경 + 군함도",
+    tripDays: 3,
+    hw: "KEP 2일 6,200엔~ · 長崎自動車道 포함",
+    spots: [
+      { id: "ng1", d: 1, o: 10, name: "長崎空港 ↔ 長崎駅 (리무진)", g: ["ng_airport"], pk: 0 },
+      { id: "ng2", d: 1, o: 20, name: "平和公園·原爆資料館", g: ["ng_tram"], pk: 0 },
+      { id: "ng3", d: 1, o: 30, name: "出島·신치중화가·메가네바시", g: ["ng_tram"], pk: 600 },
+      { id: "ng4", d: 2, o: 10, name: "大浦天主堂·グラバー園", g: ["ng_tram"], pk: 600 },
+      { id: "ng5", d: 2, o: 20, name: "稲佐山 야경 (로프웨이)", g: ["ng_rope"], pk: 600 },
+      { id: "ng6", d: 3, o: 10, name: "軍艦島クルーズ", g: ["ng_cruise"], pk: 500 }
+    ],
+    groups: {
+      ng_airport: { fare: 2800, label: "空港리무진 왕복 2,800", long: "長崎バス·県営バス 長崎空港↔長崎駅前 1,400엔×2 (약 45분)", cov: null, km: 72, toll: 900 },
+      ng_tram: { fare: 300, label: "市電 왕복 300", long: "長崎電気軌道 전선 균일 150엔×2 (추정)", cov: "nagasaki_tram", km: 6, toll: 0, est: true },
+      ng_rope: { fare: 1500, label: "稲佐山 로프웨이 왕복 1,500", long: "長崎ロープウェイ 왕복 약 1,500엔(추정) — 패스 대상 아님", cov: null, km: 4, toll: 0, est: true },
+      ng_cruise: { fare: 4500, label: "軍艦島 크루즈 4,500", long: "軍艦島クルーズ 약 4,500엔(추정) — 패스 대상 아님", cov: null, km: 0, toll: 0, est: true }
+    },
+    passes: [
+      { id: "p_nagasaki_tram1", name: "長崎電気軌道 電車一日乗車券", short: "長崎市電1일", days: 1, price: 600, covers: ["nagasaki_tram"], note: "전선 1일 600엔(24시간권 700엔) · 차내 판매 없음(모바일/판매소)" },
+      { id: "p_jr_kyushu_north3", name: "JR Kyushu Rail Pass (북큐슈 3일)", short: "JR큐슈 북부 3일", days: 3, price: 15000, covers: ["jr_kyushu"], note: "3일 · 西九州新幹線 武雄温泉~長崎 포함" },
+      { id: "p_sunq_north3", name: "SUNQ 패스 (북부큐슈+시모노세키 3일, 디지털)", short: "SUNQ 북부 3일", days: 3, price: 10000, covers: ["sunq_bus"], note: "3일 디지털 10,000엔 · 長崎県営버스·長崎バス 노선 포함 · 공항리무진 포함 여부 확인" }
+    ],
+    notes: [
+      "長崎空港↔長崎駅前 리무진 1,400엔(약 45분) · 佐世保 1,500엔.",
+      "長崎電気軌道 1일 600엔 · 稲佐山 로프웨이·군함도 크루즈·시전 단품·고속도로 통행료는 추정치(est)입니다.",
+      "부산–나가사키 에어부산 노선은 2027.1.5~2.28 화·금·일 부정기 운항입니다."
+    ],
+    sources: [
+      ["長崎バス — 空港線エアポートライナー 1,400엔", "https://www.nagasaki-bus.co.jp/airportliner/"],
+      ["長崎県営バス — 空港-長崎 1,400엔", "https://www.keneibus.jp/limousine/nagasaki/index.html"],
+      ["長崎電気軌道 — 一日乗車券 600엔", "https://www.naga-den.com/pages/299/"]
+    ]
+  },
+
+  /* ---------------- 오키나와 ---------------- */
+  {
+    id: "okinawa", name: "오키나와 본섬·나하", emoji: "🌺", isl: "okinawa", hub: true,
+    code: "OKA", from: "인천·부산·대구 등 다수 항공사 매일 (허브 공항)",
+    blurb: "3박 4일 — 국제거리·슈리 + 세나가지마 + 추라우미 수족관 + 만좌모",
+    tripDays: 4,
+    hw: "방일객 정액 고속도로 패스 없음 → ETC 카드 일반 정산 (오키나와 자동차도)",
+    spots: [
+      { id: "ok1", d: 1, o: 10, name: "那覇空港 ↔ 県庁前 (유이레일)", g: ["ok_yui"], pk: 0 },
+      { id: "ok2", d: 1, o: 20, name: "国際通り·第一牧志公設市場", g: ["ok_yui"], pk: 600 },
+      { id: "ok3", d: 1, o: 30, name: "首里城公園·首里金城町石畳道", g: ["ok_yui"], pk: 500 },
+      { id: "ok4", d: 2, o: 10, name: "瀬長島 ウミカジテラス", g: ["ok_bus_senaga"], pk: 0 },
+      { id: "ok5", d: 3, o: 10, name: "沖縄美ら海水族館·海洋博公園", g: ["ok_bus_churaumi"], pk: 1000 },
+      { id: "ok6", d: 4, o: 10, name: "万座毛·恩納村", g: ["ok_bus_manzamo"], pk: 500 }
+    ],
+    groups: {
+      ok_yui: { fare: 720, label: "유이레일 공항↔슈리 720", long: "ゆいレール 那覇空港↔首里 360엔×2 (공항↔県庁前 290엔, 약 30분)", cov: "yuirail", km: 16, toll: 0 },
+      ok_bus_senaga: { fare: 940, label: "瀬長島 버스 왕복 940", long: "那覇バスターミナル↔우미카지テラス 버스 왕복 약 470엔×2(추정)", cov: "okinawa_bus", km: 12, toll: 0, est: true },
+      ok_bus_churaumi: { fare: 3800, label: "추라우미 버스 왕복 3,800", long: "やんばる急行バス 県庁北口↔기념공원 1,900엔×2 (공항 2,000엔, 약 2시간 7분)", cov: "yanbaru_bus", km: 180, toll: 1020 },
+      ok_bus_manzamo: { fare: 3000, label: "万座毛 버스 왕복 3,000", long: "那覇↔万座毛 버스 왕복 추정 (편도 약 1,500엔)", cov: "okinawa_bus", km: 80, toll: 1020, est: true }
+    },
+    passes: [
+      { id: "p_yui_1day", name: "ゆいレール 1日フリー乗車券 (24시간)", short: "유이레일 1일", days: 1, price: 1000, covers: ["yuirail"], note: "구매 후 24시간 유효 · 那覇空港↔県庁前 290엔·↔首里 360엔" },
+      { id: "p_yui_2day", name: "ゆいレール 2日フリー乗車券 (48시간)", short: "유이레일 2일", days: 2, price: 1800, covers: ["yuirail"], note: "구매 후 48시간 유효 · 1일권 2장(2,000엔)보다 200엔 저렴" }
+    ],
+    notes: [
+      "ゆいレール 1일 1,000엔 / 2일 1,800엔 · 空港↔県庁前 290엔 · 空港↔首里 360엔.",
+      "那覇バスターミナル↔기념공원(수족관) 117번 2,770엔 · やんばる急行 1,900엔(県庁北口)/2,000엔(空港) · 空港シャトル 2,400엔.",
+      "北部는 렌터카가 압도적으로 유리하며, 오키나와 자동차도 那覇↔許田 통행료(약 960~1,020엔)는 별도입니다."
+    ],
+    sources: [
+      ["ゆいレール — 1日1,000엔·2日1,800엔", "https://www.yui-rail.co.jp/ticketinfo-ticket/ticketinfo/1day-pass/"],
+      ["やんばる急行バス — 県庁北口↔記念公園 1,900엔", "https://japan.asiaairportbus.com/ja/naha-to-churaumi-aquarium"],
+      ["Japan, Booked. — 那覇→美ら海 117번 2,770/2,880엔 (2026.10)", "https://japanbooked.com/ja/transport/naha-to-churaumi-aquarium"]
+    ]
+  },
+  {
+    id: "miyakojima", name: "미야코지마·시모지시마", emoji: "🏝️", isl: "okinawa",
+    code: "SHI", from: "인천(진에어 매일) · 부산(진에어 목·일)",
+    blurb: "2박 3일 — 与那覇前浜 + 東平安名崎 + 池間島 + 来間島 (렌터카 필수)",
+    tripDays: 3,
+    hw: "미야코지마에는 고속도로 없음 (통행료 0) · 렌터카가 사실상 유일한 교통수단",
+    spots: [
+      { id: "mj1", d: 1, o: 10, name: "みやこ下地島空港 ↔ 平良 시가지 (버스)", g: ["mj_airport"], pk: 0 },
+      { id: "mj2", d: 1, o: 20, name: "与那覇前浜ビーチ", g: ["mj_bus_yonaha"], pk: 500 },
+      { id: "mj3", d: 2, o: 10, name: "東平安名崎", g: ["mj_bus_higashi"], pk: 0 },
+      { id: "mj4", d: 2, o: 20, name: "池間大橋·池間島", g: ["mj_bus_ikema"], pk: 500 },
+      { id: "mj5", d: 3, o: 10, name: "来間大橋·来間島", g: ["mj_bus_kurima"], pk: 500 }
+    ],
+    groups: {
+      mj_airport: { fare: 1200, label: "空港버스 왕복 1,200", long: "みやこ下地島空港↔平良(公設市場前) 600엔×2 (中央交通·宮古協栄, 약 28분)", cov: null, km: 16, toll: 0 },
+      mj_bus_yonaha: { fare: 700, label: "前浜 버스 왕복 700", long: "市街↔与那覇前浜 버스 왕복 추정", cov: "miyako_bus", km: 14, toll: 0, est: true },
+      mj_bus_higashi: { fare: 2000, label: "東平安名崎 버스 왕복 2,000", long: "市街↔東平安名崎 버스 왕복 추정", cov: "miyako_bus", km: 50, toll: 0, est: true },
+      mj_bus_ikema: { fare: 2000, label: "池間島 버스 왕복 2,000", long: "市街↔池間島 버스 왕복 추정", cov: "miyako_bus", km: 32, toll: 0, est: true },
+      mj_bus_kurima: { fare: 960, label: "来間島 버스 왕복 960", long: "宮古協栄バス 協栄車庫↔来間 480엔×2", cov: "miyako_bus", km: 14, toll: 0 }
+    },
+    passes: [],
+    notes: [
+      "みやこ下地島空港↔平良 시가지 버스 600엔(약 28분) · 宮古空港까지 700~800엔.",
+      "宮古島周遊フリーパス(24·48시간, 4개 버스사 전선, 조르당 앱 판매, 2026.10~2027.2)가 있으나 가격은 미확인이라 패스 표에 넣지 않았습니다.",
+      "공항과 명소가 멀어 렌터카가 압도적으로 유리하며, 버스는 1시간에 1~2편 수준입니다.",
+      "버스 단품 운임은 대부분 추정치(est)입니다."
+    ],
+    sources: [
+      ["宮古島ツアーズ — 宮古島のバス情報·周遊フリーパス (2026.12.29)", "https://miyako-tour.com/column/bus"],
+      ["kaeru-miyakojima — 宮古島の路線バス4社まとめ (2026)", "https://kaeru-miyakojima.com/transit-bus/"],
+      ["この街手帖 — 下地島空港から平良 600엔 (2026.11.15 확인)", "https://konomachi-note.jp/guides/live-airport-access-ishigaki-miyako/"]
+    ]
+  },
+  {
+    id: "ishigaki", name: "이시가키·야에야마", emoji: "🐠", isl: "okinawa",
+    code: "ISG", from: "인천 · 진에어 주 4회 (화·목·금·일)",
+    blurb: "2박 3일 — 川平湾 + 白保 + 玉取崎 + 竹富島",
+    tripDays: 3,
+    hw: "이시가키섬에는 고속도로 없음 (통행료 0) · 렌터카 또는 東運輸 버스",
+    spots: [
+      { id: "ig1", d: 1, o: 10, name: "南ぬ島石垣空港 ↔ 離島ターミナル (직행버스)", g: ["ig_airport"], pk: 0 },
+      { id: "ig2", d: 1, o: 20, name: "川平湾·カビラ公園", g: ["ig_bus_kabira"], pk: 500 },
+      { id: "ig3", d: 2, o: 10, name: "白保海岸·サンゴ礁", g: ["ig_bus_shiraho"], pk: 0 },
+      { id: "ig4", d: 2, o: 20, name: "玉取崎展望台", g: ["ig_bus_tamatori"], pk: 0 },
+      { id: "ig5", d: 2, o: 30, name: "平久保崎灯台", g: ["ig_bus_hirakubo"], pk: 0 },
+      { id: "ig6", d: 3, o: 10, name: "竹富島 (水牛車·コンドイビーチ)", g: ["ig_ferry_taketomi"], pk: 500 }
+    ],
+    groups: {
+      ig_airport: { fare: 1100, label: "空港버스 왕복 1,100", long: "空港↔離島ターミナル 셔틀 550엔×2 (東運輸·카리관광, 약 30분)", cov: "azuma_bus", km: 24, toll: 0 },
+      ig_bus_kabira: { fare: 1400, label: "川平湾 버스 왕복 1,400", long: "東運輸 バスターミナル↔川平公園 왕복 추정 (편도 약 710엔)", cov: "azuma_bus", km: 36, toll: 0, est: true },
+      ig_bus_shiraho: { fare: 700, label: "白保 버스 왕복 700", long: "東運輸 バスターミナル↔白保 왕복 추정", cov: "azuma_bus", km: 18, toll: 0, est: true },
+      ig_bus_tamatori: { fare: 1000, label: "玉取崎 버스 왕복 1,000", long: "東運輸 バスターミナル↔玉取崎 왕복 추정", cov: "azuma_bus", km: 20, toll: 0, est: true },
+      ig_bus_hirakubo: { fare: 2500, label: "平久保崎 버스 왕복 2,500", long: "東運輸 バスターミナル↔平久保崎 왕복 추정", cov: "azuma_bus", km: 56, toll: 0, est: true },
+      ig_ferry_taketomi: { fare: 1590, label: "竹富島 페리 왕복 1,590", long: "石垣港↔竹富島 페리 왕복 약 1,590엔(추정, 약 15분) — 패스 대상 아님", cov: null, km: 0, toll: 0, est: true }
+    },
+    passes: [
+      { id: "p_ishigaki_1day", name: "東運輸 1日フリーパス (24시간)", short: "東運輸1일", days: 1, price: 1000, covers: ["azuma_bus"], note: "東運輸 노선버스 전선 24시간 · 공항버스·川平선 포함" },
+      { id: "p_ishigaki_3day", name: "みちくさフリーパス (3일)", short: "みちくさ3일", days: 3, price: 2000, covers: ["azuma_bus"], note: "東運輸 노선버스 3일 무제한 · 竹富島 등 페리는 불포함" }
+    ],
+    notes: [
+      "石垣空港↔離島ターミナル 직행버스 550엔(약 30분) · 東運輸 1日フリーパス 1,000엔 / 3日 2,000엔.",
+      "川平湾·白保·玉取崎·平久保崎 버스 운임과 竹富島 페리 왕복은 추정치(est)입니다.",
+      "이시가키 직항(인천·진에어)은 주 4회(화·목·금·일) 운항이며 1월에는 운휴일이 있습니다."
+    ],
+    sources: [
+      ["この街手帖 — 石垣空港バス 550엔·東運輸フリーパス 1,000/2,000엔 (2026.11.15)", "https://konomachi-note.jp/guides/live-airport-access-ishigaki-miyako/"],
+      ["歴トラ — 東運輸 路線バス 運賃・フリーパス", "https://travel.rekifan.net/transports/azuma-unyu/azuma-bus/"]
+    ]
+  }
+];
+
+/* ---------------- 기존 5개 지역: 권역·공항 메타 + 렌터카 데이터 ---------------- */
+var CORE_META = {
+  sapporo: {
+    isl: "hokkaido", code: "CTS", from: "인천·김포·부산·대구·청주 · 다수 항공사 매일 (에어프레미아 12/2 취항)",
+    hw: "HEP (홋카이도 고속도로 패스) 4일 7,700엔~ / 경차 6,200엔~ · 道央道·札樽道 포함",
+    baseKm: 0, baseToll: 0,
+    km: { s_sub: 12, s_walk: 4, s_tram: 10, s_otaru: 80, s_jozankei: 60, s_cts: 90 },
+    toll: { s_otaru: 1200, s_cts: 1100 },
+    pk: { s1: 0, s2: 500, s3: 1000, s4: 0, s5: 0, s6: 800, s7: 500, s8: 1000, s9: 500, s10: 1000, s11: 500, s12: 1000, s13: 500, s14: 0, s15: 500, s16: 0 }
+  },
+  shikoku: {
+    isl: "shikoku", code: "TAK", from: "인천(에어서울·진에어 매일) · 부산(에어부산 월·목·토)",
+    hw: "SEP (산인·세토우치·시코쿠 고속도로 패스) 3일 10,700엔~ · 본사고속(瀬戸大橋) 제외",
+    baseKm: 0, baseToll: 0,
+    km: { k_airport: 30, k_yamagoe: 4, k_kotoden_ritsu: 6, k_kotoden_yashima: 14, k_yashima_bus: 8, k_jr_taka_matsu: 170, k_iyotetsu: 6, k_jr_matsu_uchiko: 36, k_jr_uchiko_kochi: 100, k_jr_kochi_oboke: 70, k_oboke_bus: 12, k_jr_oboke_naruto: 90, k_naruto_bus: 10 },
+    toll: { k_jr_taka_matsu: 2600, k_jr_matsu_uchiko: 600, k_jr_uchiko_kochi: 2200, k_jr_kochi_oboke: 1400, k_jr_oboke_naruto: 1800 },
+    pk: { k1: 0, k2: 0, k3: 300, k4: 300, k5: 500, k6: 500, k7: 0, k8: 300, k9: 500, k10: 500, k11: 500 }
+  },
+  tottori: {
+    isl: "honshu", code: "YGJ", from: "인천 · 에어서울 주 5회(월·수·목·금·일), 12/26부터 매일 (요나고공항)",
+    hw: "SEP (산인·세토우치·시코쿠 고속도로 패스) 3일 10,700엔~ · 山陰道 포함",
+    baseKm: 180, baseToll: 0,
+    km: { t_sakyu: 12, t_uradome: 30, t_jr_yonago: 20, t_daisen_bus: 34, t_koi: 28 },
+    toll: {},
+    pk: { t1: 0, t2: 500, t3: 0, t4: 0 }
+  },
+  ibaraki: {
+    isl: "honshu", code: "IBR", from: "청주 · 에어로케이 11/1~12/19 화·토 (12/20~2/28 운휴)",
+    hw: "TEP(도호쿠) 아님 · 방일객 정액패스 없음 → ETC 일반 정산",
+    baseKm: 0, baseToll: 0,
+    km: { i_jr_tokyo_ushiku: 60, i_ushiku_bus: 6, i_jr_ushiku_mito: 45, i_mito_kairakuen: 6, i_ryujin_bus: 70, i_kiuchi_bus: 14, i_jr_mito_daigo: 80, i_daigo_bus: 8, i_jr_mito_katsuta: 14, i_katsuta_bus: 14, i_mito_oarai: 24, i_oarai_bus: 8, i_tx_tsukuba: 70, i_tsukuba_bus: 5 },
+    toll: { i_jr_tokyo_ushiku: 1000, i_jr_ushiku_mito: 1000, i_tx_tsukuba: 1500 },
+    pk: { i1: 500, i2: 500, i3: 300, i4: 500, i5: 500, i6: 500, i7: 500, i8: 500, i9: 0, i10: 500 }
+  },
+  kansai: {
+    isl: "honshu", code: "UKB", from: "고베(인천 트리니티 매일·청주 에어로케이 화·목·토·일) / 간사이(KIX) 다수 매일",
+    hw: "SEP (산인·세토우치·시코쿠 고속도로 패스) 3일 10,700엔~ · 阪神高速 제외",
+    baseKm: 0, baseToll: 0,
+    km: { kk_hanshin_oishi: 12, kk_hanshin_fukae: 16, kk_hanshin_ashiya: 20, kk_hankyu_sannomiya_kyoto: 70, kk_hankyu_kyoto_local: 4, kk_subway_kyoto: 10, kk_keihan_fushimi: 12, kk_walk: 3, kk_jr_sakamoto: 24, kk_hieizan_cable: 4, kk_jr_katata: 26 },
+    toll: { kk_hankyu_sannomiya_kyoto: 2000 },
+    pk: { c1: 500, c2: 500, c3: 500, c4: 1000, c5: 500, c6: 500, c7: 500, c8: 1000, c9: 500, c10: 500, c11: 500 }
+  }
+};
+
+/* 전역 공통 차량·연료 옵션 (2026-12 기준 조사) */
+var CAR = {
+  fuelDefault: 175, /* レギュラー全国平均 175.0엔/L (2026-12-21, 資源エネルギー庁) */
+  classes: [
+    { id: "kei", name: "경차 660cc", seat: 4, note: "N-BOX·ワゴンR·タント급", base: 7590, cdw: 1100, kml: 20, cdw2: 2200 },
+    { id: "compact", name: "소형 1~4인", seat: 4, note: "ヤリス·ノート·フィット급", base: 8580, cdw: 1100, kml: 22, cdw2: 2200 },
+    { id: "sedan", name: "준중형·세단 4~5인", seat: 5, note: "プリウス·カローラ·MAZDA3급", base: 12650, cdw: 1430, kml: 24, cdw2: 2530 },
+    { id: "minivan", name: "미니밴·7인승", seat: 7, note: "ノア·ヴォクシー·セレナ급", base: 16500, cdw: 1650, kml: 13, cdw2: 2750 }
+  ]
+};
+
+</script>
+<script>
+"use strict";
+
+/* ================= 데이터 결합 ================= */
+var REGIONS = DATA_V1.regions.concat(NEWREGIONS);
+var ISLANDS = [
+  { id: "hokkaido", name: "홋카이도", emoji: "❄️" },
+  { id: "honshu", name: "혼슈", emoji: "🏯" },
+  { id: "shikoku", name: "시코쿠", emoji: "🍜" },
+  { id: "kyushu", name: "규슈", emoji: "⛩️" },
+  { id: "okinawa", name: "오키나와", emoji: "🌺" }
+];
+var RATE_DEFAULT = DATA_V1.rateDefault;
+
+function enrichRegions() {
+  REGIONS.forEach(function (r) {
+    var bm = CORE_META[r.id];
+    if (bm) {
+      r.core = true;
+      r.isl = bm.isl; r.code = bm.code; r.from = bm.from; r.hw = bm.hw;
+      r.baseKm = bm.baseKm || 0; r.baseToll = bm.baseToll || 0;
+      Object.keys(bm.km || {}).forEach(function (g) { if (r.groups[g]) r.groups[g].km = bm.km[g]; });
+      Object.keys(bm.toll || {}).forEach(function (g) { if (r.groups[g]) r.groups[g].toll = bm.toll[g]; });
+      r.spots.forEach(function (s) { s.pk = (bm.pk && bm.pk[s.id]) || 0; });
+    }
+    if (!r.core) r.core = false;
+    if (r.baseKm == null) r.baseKm = 0;
+    if (r.baseToll == null) r.baseToll = 0;
+    r.spots.forEach(function (s) { if (s.pk == null) s.pk = 0; });
+    Object.keys(r.groups).forEach(function (g) {
+      var x = r.groups[g];
+      if (x.km == null) x.km = 0;
+      if (x.toll == null) x.toll = 0;
+    });
+  });
+}
+enrichRegions();
+
+/* ================= 저장소 ================= */
+var K = {
+  isl: "jp_isl", region: "jp_region", daytype: "jp_daytype", rate: "jp_rate",
+  pax: "jp_pax", carClass: "jp_car_class", carHw: "jp_car_hw", carCdw: "jp_car_cdw", fuel: "jp_fuel",
+  days: function (r) { return "jp_days_" + r; },
+  chk: function (r, s) { return "jpchk_" + r + "_" + s; },
+  kmOv: function (r) { return "jp_km_" + r; },
+  parkOv: function (r) { return "jp_park_" + r; }
+};
+
+function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+var state = {
+  isl: "hokkaido", region: null, dayType: "weekday", rate: RATE_DEFAULT,
+  pax: 2, carClass: "compact", carHw: true, carCdw: true, fuel: CAR.fuelDefault,
+  days: {}, checks: {}, kmOv: {}, parkOv: {}
+};
+
+function regionById(id) {
+  for (var i = 0; i < REGIONS.length; i++) if (REGIONS[i].id === id) return REGIONS[i];
+  return REGIONS[0];
+}
+function islandById(id) {
+  for (var i = 0; i < ISLANDS.length; i++) if (ISLANDS[i].id === id) return ISLANDS[i];
+  return ISLANDS[0];
+}
+function carClass(id) {
+  for (var i = 0; i < CAR.classes.length; i++) if (CAR.classes[i].id === id) return CAR.classes[i];
+  return CAR.classes[1];
+}
+function firstRegionOfIsland(isl) {
+  for (var i = 0; i < REGIONS.length; i++) if (REGIONS[i].isl === isl) return REGIONS[i];
+  return REGIONS[0];
+}
+
+function loadState() {
+  var rid = lsGet(K.region);
+  var reg = rid ? regionById(rid) : null;
+  if (reg && reg.id === rid) {
+    state.region = reg.id; state.isl = reg.isl;
+  } else {
+    var sl = lsGet(K.isl);
+    state.isl = (sl && islandById(sl).id === sl) ? sl : "hokkaido";
+    state.region = firstRegionOfIsland(state.isl).id;
+  }
+  var dt = lsGet(K.daytype);
+  state.dayType = (dt === "holiday" || dt === "weekday") ? dt : "weekday";
+  var rt = parseFloat(lsGet(K.rate));
+  state.rate = (isFinite(rt) && rt > 0) ? rt : RATE_DEFAULT;
+  var px = parseInt(lsGet(K.pax), 10);
+  state.pax = (px >= 1 && px <= 6) ? px : 2;
+  var cc = lsGet(K.carClass);
+  state.carClass = cc && carClass(cc).id === cc ? cc : "compact";
+  var hw = lsGet(K.carHw); state.carHw = (hw === "0") ? false : true;
+  var cd = lsGet(K.carCdw); state.carCdw = (cd === "0") ? false : true;
+  var fl = parseFloat(lsGet(K.fuel));
+  state.fuel = (isFinite(fl) && fl > 0) ? fl : CAR.fuelDefault;
+
+  REGIONS.forEach(function (r) {
+    var d = parseInt(lsGet(K.days(r.id)), 10);
+    state.days[r.id] = (d >= 1 && d <= 5) ? d : r.tripDays;
+    r.spots.forEach(function (s) {
+      var v = lsGet(K.chk(r.id, s.id));
+      state.checks[r.id + ":" + s.id] = (v === "0") ? false : true; // 저장값 없으면 전체 선택
+    });
+    var km = parseFloat(lsGet(K.kmOv(r.id)));
+    state.kmOv[r.id] = (isFinite(km) && km >= 0) ? km : null;
+    var pk = parseFloat(lsGet(K.parkOv(r.id)));
+    state.parkOv[r.id] = (isFinite(pk) && pk >= 0) ? pk : null;
+  });
+}
+
+/* ================= 계산(순수 함수) ================= */
+function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function yenStr(y) { return "¥" + fmtNum(y); }
+function wonOf(yen, rate) { return Math.round(yen * rate / 100); }
+function wonStr(yen, rate) { return "₩" + fmtNum(wonOf(yen, rate)); }
+
+function windowMax(byDay, len, tripDays) {
+  var best = 0, start, d, sum, maxStart = Math.max(1, tripDays - len + 1);
+  for (start = 1; start <= maxStart; start++) {
+    sum = 0;
+    for (d = start; d < start + len && d <= tripDays; d++) sum += (byDay[d] || 0);
+    if (sum > best) best = sum;
+  }
+  return best;
+}
+
+function collectActive(region, sel, tripDays) {
+  var active = {};
+  var subtotal = 0;
+  var spotsSorted = region.spots.slice().sort(function (a, b) { return a.d - b.d || a.o - b.o; });
+  spotsSorted.forEach(function (s) {
+    if (!sel[s.id]) return;
+    s.g.forEach(function (gid) {
+      if (active[gid]) return;
+      var g = region.groups[gid];
+      active[gid] = { id: gid, fare: g.fare, cov: g.cov, est: !!g.est, day: Math.min(s.d, tripDays), km: g.km || 0, toll: g.toll || 0 };
+      subtotal += g.fare;
+    });
+  });
+  return { active: active, subtotal: subtotal };
+}
+
+/* 1인 기준 대중교통 계산 (v1 로직 유지) */
+function compute(region, sel, tripDays, dayType, rate) {
+  var col = collectActive(region, sel, tripDays);
+  var active = col.active, subtotal = col.subtotal;
+
+  var passRows = region.passes.map(function (p) {
+    var row = { pass: p, covered: 0, savings: 0, passTotal: subtotal, eligible: true, active: false };
+    if (p.sold === false) { row.eligible = false; row.dead = true; return row; }
+    if (p.when && p.when !== dayType) { row.eligible = false; return row; }
+    var byDay = {};
+    Object.keys(active).forEach(function (gid) {
+      var g = active[gid];
+      if (g.cov && p.covers.indexOf(g.cov) >= 0 && g.fare > 0) {
+        byDay[g.day] = (byDay[g.day] || 0) + g.fare;
+        row.active = true;
+      }
+    });
+    row.covered = windowMax(byDay, Math.min(p.days, tripDays), tripDays);
+    row.savings = row.covered - p.price;
+    row.passTotal = subtotal - row.covered + p.price;
+    return row;
+  });
+
+  var best = null;
+  passRows.forEach(function (r) {
+    if (!r.eligible) return;
+    if (!best || r.savings > best.savings || (r.savings === best.savings && r.pass.price < best.pass.price)) best = r;
+  });
+
+  var verdict = "none", diff = 0;
+  if (subtotal > 0 && best) {
+    if (best.savings > 0) { verdict = "pass"; diff = best.savings; }
+    else if (best.covered > 0) { verdict = "single"; diff = -best.savings; }
+    else { verdict = "nopass"; diff = 0; }
+  }
+  return { active: active, subtotal: subtotal, passRows: passRows, best: best, verdict: verdict, diff: diff,
+           tripDays: tripDays, rate: rate, dayType: dayType };
+}
+
+function checkedSel(region) {
+  var sel = {};
+  region.spots.forEach(function (s) { sel[s.id] = !!state.checks[region.id + ":" + s.id]; });
+  return sel;
+}
+
+/* 렌터카 총액 계산 (전체 인원 기준) */
+function carCompute(region, sel, tripDays, pax) {
+  var col = collectActive(region, sel, tripDays);
+  var autoKm = 0, autoToll = 0, autoPark = 0;
+  Object.keys(col.active).forEach(function (gid) {
+    autoKm += col.active[gid].km || 0;
+    autoToll += col.active[gid].toll || 0;
+  });
+  autoKm += (region.baseKm || 0);
+  autoToll += (region.baseToll || 0);
+  region.spots.forEach(function (s) { if (sel[s.id]) autoPark += (s.pk || 0); });
+
+  var ovKm = state.kmOv[region.id];
+  var ovPk = state.parkOv[region.id];
+  var km = (ovKm != null) ? ovKm : autoKm;
+  var park = (ovPk != null) ? ovPk : autoPark;
+  var cls = carClass(state.carClass);
+  var days = tripDays;
+  var baseCost = cls.base * days;
+  var cdwCost = state.carCdw ? cls.cdw * days : 0;
+  var rent = baseCost + cdwCost;
+  var fuel = km / cls.kml * state.fuel;
+  var toll = state.carHw ? autoToll : 0;
+  var total = rent + fuel + toll + park;
+  return {
+    autoKm: autoKm, km: km, kmOverridden: ovKm != null,
+    autoPark: autoPark, park: park, parkOverridden: ovPk != null,
+    autoToll: autoToll, toll: toll, baseCost: baseCost, cdwCost: cdwCost, rent: rent,
+    fuel: fuel, days: days, cls: cls, total: total, per: total / Math.max(1, pax),
+    tollAll: autoToll
+  };
+}
+
+/* 3자 비교 */
+function compare3(region, sel, c, car, pax, rate) {
+  var single = c.subtotal * pax;
+  var passPer = (c.best && c.best.eligible) ? c.best.passTotal : null;
+  var passTot = passPer != null ? passPer * pax : null;
+  var transitPer = (passPer != null) ? Math.min(c.subtotal, passPer) : c.subtotal;
+  var transitTot = transitPer * pax;
+
+  var winner = "none";
+  if (c.subtotal > 0) {
+    if (car.total < transitTot - 0.5) winner = "car";
+    else if (passPer != null && passPer < c.subtotal - 0.5) winner = "pass";
+    else winner = "single";
+  }
+
+  var breakeven = null;
+  if (transitPer > 0 && car.total > 0) {
+    for (var n = 1; n <= 8; n++) {
+      if (car.total < transitPer * n - 0.5) { breakeven = n; break; }
+    }
+  }
+  return { single: single, pass: passTot, car: car.total, transitPer: transitPer, transitTot: transitTot,
+           winner: winner, breakeven: breakeven, passPer: passPer };
+}
+
+/* ================= 렌더링 ================= */
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+function renderNav() {
+  var h = '<div class="isl-row" role="tablist" aria-label="일본 권역">';
+  ISLANDS.forEach(function (il) {
+    var n = 0;
+    REGIONS.forEach(function (r) { if (r.isl === il.id) n++; });
+    h += '<button class="isl' + (il.id === state.isl ? " on" : "") + '" data-act="isl" data-isl="' + il.id + '" role="tab" aria-selected="' + (il.id === state.isl) + '">' +
+         '<span class="ie">' + il.emoji + '</span><span class="nm">' + il.name + '</span><span class="in">' + n + '</span></button>';
+  });
+  h += '</div><div class="reg-row" role="group" aria-label="' + esc(islandById(state.isl).name) + ' 지역">';
+  REGIONS.forEach(function (r) {
+    if (r.isl !== state.isl) return;
+    h += '<button class="rchip' + (r.id === state.region ? " on" : "") + '" data-act="tab" data-region="' + r.id + '" aria-pressed="' + (r.id === state.region) + '">' +
+         '<span class="re">' + r.emoji + '</span><span class="rn">' + esc(r.name) + '</span>' +
+         '<span class="rc">' + r.code + '</span></button>';
+  });
+  h += '</div>';
+  return h;
+}
+
+function renderSummary(region, c, car, cmp) {
+  var pax = state.pax, rate = state.rate;
+  var isl = islandById(region.isl);
+  var h = "";
+  h += '<div class="sum-top"><span class="badge isl">' + isl.emoji + ' ' + isl.name + '</span>' +
+       (region.hub ? '<span class="badge hub">허브 공항</span>' : "") +
+       '<span class="badge code">✈ ' + region.code + '</span></div>';
+  h += '<div class="sum-heading"><h2>' + region.emoji + ' ' + esc(region.name) + '</h2><p class="sum-from">' + esc(region.from) + '</p></div>';
+
+  if (c.subtotal === 0 && car.total <= 0) {
+    h += '<div class="verdict">명소를 체크해 보세요</div><p class="verdict-sub">체크한 명소가 없으면 교통비를 계산하지 않습니다.</p>';
+    return h;
+  }
+
+  /* verdict */
+  if (cmp.winner === "car") {
+    h += '<div class="verdict car"><span class="em">렌터카가 가장 저렴해요!</span></div>';
+  } else if (cmp.winner === "pass") {
+    h += '<div class="verdict pass"><span class="em">패스가 가장 저렴해요!</span></div>';
+  } else if (cmp.winner === "single") {
+    h += '<div class="verdict single"><span class="em">단품 결제가 가장 저렴해요!</span></div>';
+  } else {
+    h += '<div class="verdict">명소를 체크해 보세요</div>';
+  }
+  var sub = state.pax + "명 기준";
+  if (c.subtotal > 0) {
+    var bestTot = cmp.winner === "car" ? cmp.car : (cmp.winner === "pass" ? cmp.pass : cmp.single);
+    sub += " · 최저 " + yenStr(bestTot) + " (" + wonStr(bestTot, rate) + ") · 1인당 " + yenStr(bestTot / pax);
+    if (cmp.breakeven != null) {
+      if (cmp.breakeven === 1) sub += " · 1명부터 렌터카 유리";
+      else if (cmp.breakeven <= 6) sub += " · " + cmp.breakeven + "명부터 렌터카 유리";
+    } else {
+      sub += " · 8명까지는 대중교통 유리";
+    }
+  }
+  h += '<p class="verdict-sub">' + sub + '</p>';
+
+  /* 3자 막대 */
+  var maxV = Math.max(cmp.single, cmp.pass || 0, cmp.car, 1);
+  var rows = [
+    { key: "single", name: "① 대중교통 단품", tot: cmp.single, cls: "a", note: "1인 " + yenStr(c.subtotal) + " × " + pax + "명" },
+    { key: "pass", name: "② 최적 교통패스", tot: cmp.pass, cls: "b", note: (c.best ? (c.best.eligible ? (c.best.savings > 0 ? c.best.pass.name + " 적용" : c.best.pass.name + " — 단품보다 비쌈") : "해당 패스 없음") : "패스 없음") },
+    { key: "car", name: "③ 렌터카 (차량+보험+유류+통행료+주차)", tot: cmp.car, cls: "c", note: "1인 " + yenStr(cmp.car / pax) + " · " + esc(car.cls.name) }
+  ];
+  h += '<div class="bars three">';
+  rows.forEach(function (row) {
+    var has = row.tot != null;
+    var w = has ? Math.max(4, Math.round(row.tot / maxV * 100)) : 0;
+    var best = (cmp.winner === row.key && c.subtotal > 0);
+    h += '<div class="bar-row' + (best ? ' best' : '') + (has ? '' : ' na') + '">' +
+         '<div class="bar-top"><span class="bl">' + row.name + '</span><b>' + (has ? yenStr(row.tot) + ' <small>' + wonStr(row.tot, rate) + '</small>' : '—') + '</b></div>' +
+         '<div class="bar-track"><div class="bar-fill ' + row.cls + '" style="width:' + w + '%"></div></div>' +
+         '<div class="bar-note">' + row.note + (best ? ' · <b class="win">최저</b>' : '') + '</div></div>';
+  });
+  h += '</div>';
+
+  /* 손익분기 */
+  if (c.subtotal > 0) {
+    var be = "";
+    if (cmp.breakeven === 1) be = "렌터카 손익분기: <b>1명부터 렌터카가 유리</b>";
+    else if (cmp.breakeven != null && cmp.breakeven <= 6) be = "렌터카 손익분기: <b>" + cmp.breakeven + "명부터</b> 렌터카가 유리 (현재 " + pax + "명)";
+    else if (cmp.breakeven != null) be = "렌터카 손익분기: <b>" + cmp.breakeven + "명부터</b> (1~6명 선택 범위 밖)";
+    else be = "렌터카 손익분기: <b>6명까지는 대중교통이 유리</b>";
+    h += '<div class="breakeven">' + be + '</div>';
+  }
+
+  /* 요약 줄 */
+  h += '<div class="sum-line"><span>체크한 명소</span><span><b>' + c.checkedCount + '곳</b> · 여행 <b>' + c.tripDays + '일</b>' + (region.id === "sapporo" ? (c.dayType === "holiday" ? " · 주말·공휴일" : " · 평일") : "") + '</span></div>';
+  h += '<div class="sum-line"><span>① 단품 합계</span><span><b>' + yenStr(cmp.single) + '</b> · 1인 ' + yenStr(c.subtotal) + '</span></div>';
+  if (c.best && c.best.eligible) {
+    h += '<div class="sum-line"><span>② 패스 최적: ' + esc(c.best.pass.name) + '</span><span><b>' + yenStr(cmp.pass) + '</b> · 1인 ' + yenStr(c.best.passTotal) + (c.best.savings > 0 ? ' (−' + fmtNum(c.best.savings) + ')' : ' (+' + fmtNum(-c.best.savings) + ')') + '</span></div>';
+  }
+  h += '<div class="sum-line"><span>③ 렌터카 내역</span><span>차량+보험 ' + yenStr(car.rent) + ' · 유류 ' + yenStr(car.fuel) + ' · 통행료 ' + yenStr(car.toll) + ' · 주차 ' + yenStr(car.park) + '</span></div>';
+  return h;
+}
+
+function renderControls(region, c) {
+  var h = '<div class="ctrl-grid">';
+  h += '<div><div class="ctrl-label">인원수 (성인 기준)</div><div class="seg" role="group" aria-label="인원수">';
+  for (var p = 1; p <= 6; p++) h += '<button class="' + (state.pax === p ? "on" : "") + '" data-act="pax" data-pax="' + p + '" aria-pressed="' + (state.pax === p) + '">' + p + '명</button>';
+  h += '</div></div>';
+  h += '<div><div class="ctrl-label">여행 일수 (렌터카 대여 일수로도 적용)</div><div class="seg" role="group" aria-label="여행 일수">';
+  for (var d = 1; d <= 5; d++) h += '<button class="' + (c.tripDays === d ? "on" : "") + '" data-act="days" data-days="' + d + '" aria-pressed="' + (c.tripDays === d) + '">' + d + '일</button>';
+  h += '</div></div>';
+  if (region.id === "sapporo") {
+    h += '<div><div class="ctrl-label">요일 (삿포로 지하철 1일권 판정)</div><div class="seg" role="group" aria-label="요일">' +
+         '<button class="' + (c.dayType === "weekday" ? "on" : "") + '" data-act="daytype" data-v="weekday" aria-pressed="' + (c.dayType === "weekday") + '">평일</button>' +
+         '<button class="' + (c.dayType === "holiday" ? "on" : "") + '" data-act="daytype" data-v="holiday" aria-pressed="' + (c.dayType === "holiday") + '">주말·공휴일</button></div></div>';
+  }
+  h += '<div><div class="ctrl-label">환율 (100엔 = ? 원)</div><div class="rate-row">' +
+       '<input id="rate" type="number" inputmode="decimal" min="1" step="0.01" value="' + c.rate + '" aria-label="100엔당 원화 환율">' +
+       '<span>원 / 100엔</span></div></div>';
+  h += '</div>';
+  return h;
+}
+
+function renderCar(region, c, car) {
+  var pax = state.pax;
+  var h = '<h3>렌터카 비용 <small>차량+보험+유류+통행료+주차 · 차종·옵션·거리 조정 가능</small></h3>';
+  h += '<div class="ctrl-label">차종 (2026 일본 일반 렌터카 요금 · 1일 기본료 + 면책보상료)</div>';
+  h += '<div class="seg car-class" role="group" aria-label="차종">';
+  CAR.classes.forEach(function (cl) {
+    var rec = (pax >= 5 && cl.id === "minivan");
+    h += '<button class="' + (state.carClass === cl.id ? "on" : "") + '" data-act="carclass" data-cls="' + cl.id + '" aria-pressed="' + (state.carClass === cl.id) + '">' +
+         '<span class="cn">' + esc(cl.name) + (rec ? ' <em>추천</em>' : '') + '</span>' +
+         '<span class="cs">' + cl.seat + '인승 · ' + yenStr(cl.base) + '/일</span></button>';
+  });
+  h += '</div>';
+  if (pax > car.cls.seat) {
+    h += '<div class="car-warn">⚠ ' + pax + '명은 ' + esc(car.cls.name) + '(' + car.cls.seat + '인승) 정원을 넘어요. 미니밴(7인승)을 추천합니다.</div>';
+  } else if (pax >= 5 && state.carClass !== "minivan") {
+    h += '<div class="car-note">💡 ' + pax + '명이면 미니밴(7인승)도 비교해 보세요.</div>';
+  }
+
+  h += '<div class="chips">' +
+       '<button class="chip' + (state.carCdw ? " on" : "") + '" data-act="cdw" aria-pressed="' + state.carCdw + '">면책보상(CDW) 포함 +' + yenStr(car.cls.cdw) + '/일</button>' +
+       '<button class="chip' + (state.carHw ? " on" : "") + '" data-act="hw" aria-pressed="' + state.carHw + '">고속도로 이용 (통행료 포함)</button>' +
+       '</div>';
+
+  h += '<div class="car-inputs">';
+  h += '<div class="ci"><label for="inpKm">총 주행거리 (km)' + (car.kmOverridden ? ' <em>수정됨</em>' : ' <em>자동</em>') + '</label>' +
+       '<div class="ci-row"><input id="inpKm" data-inp="km" type="number" inputmode="numeric" min="0" step="1" value="' + Math.round(car.km) + '" aria-label="예상 총 주행거리 km">' +
+       (car.kmOverridden ? '<button class="mini" data-act="kmreset">자동값 ' + Math.round(car.autoKm) + 'km</button>' : '<span class="ci-hint">체크 명소 기준 자동</span>') + '</div></div>';
+  h += '<div class="ci"><label for="inpFuel">휘발유 가격 (¥/L)</label>' +
+       '<div class="ci-row"><input id="inpFuel" data-inp="fuel" type="number" inputmode="numeric" min="1" step="1" value="' + Math.round(state.fuel) + '" aria-label="휘발유 가격 엔/L"><span class="ci-hint">2026.12 전국 평균 175엔</span></div></div>';
+  h += '<div class="ci"><label for="inpPark">주차비 합계 (¥)' + (car.parkOverridden ? ' <em>수정됨</em>' : ' <em>자동</em>') + '</label>' +
+       '<div class="ci-row"><input id="inpPark" data-inp="park" type="number" inputmode="numeric" min="0" step="100" value="' + Math.round(car.park) + '" aria-label="주차비 합계 엔">' +
+       (car.parkOverridden ? '<button class="mini" data-act="parkreset">자동값 ' + yenStr(car.autoPark) + '</button>' : '<span class="ci-hint">명소별 예상 주차비 합</span>') + '</div></div>';
+  h += '</div>';
+
+  h += '<div class="car-break">';
+  h += '<div class="cb-row"><span>렌터카료 (' + esc(car.cls.name) + ' ' + yenStr(car.cls.base) + (state.carCdw ? ' + CDW ' + yenStr(car.cls.cdw) : '') + ') × ' + car.days + '일</span><b>' + yenStr(car.rent) + '</b></div>';
+  h += '<div class="cb-row"><span>유류비 (' + fmtNum(car.km) + ' km ÷ ' + car.cls.kml + ' km/L × ' + yenStr(state.fuel) + ')</span><b>' + yenStr(car.fuel) + '</b></div>';
+  h += '<div class="cb-row"><span>통행료 ' + (state.carHw ? '(고속도로 이용)' : '(국도 위주 · 0)') + '</span><b>' + yenStr(car.toll) + '</b></div>';
+  h += '<div class="cb-row"><span>주차비</span><b>' + yenStr(car.park) + '</b></div>';
+  h += '<div class="cb-row total"><span>렌터카 합계 · 1인당</span><b>' + yenStr(car.total) + ' <small>(' + wonStr(car.total, state.rate) + ') · 1인 ' + yenStr(car.total / Math.max(1, pax)) + '</small></b></div>';
+  h += '</div>';
+  if (region.hw) h += '<p class="hw-chip">🛣 ' + esc(region.hw) + '</p>';
+  h += '<p class="car-disc">※ 렌터카 요금·유류비·통행료·주차비는 평균 기준 추정치이며 성수기·공항 픽업·업체별로 달라집니다. 국제운전면허증(또는 일본 번역면허)과 여권이 필요합니다.</p>';
+  return h;
+}
+
+function renderList(region, c) {
+  var allOn = region.spots.every(function (s) { return !!state.checks[region.id + ":" + s.id]; });
+  var h = '<div class="list-head"><h3>방문지 체크리스트 <small>' + esc(region.blurb) + '</small></h3>' +
+          '<button class="btn' + (allOn ? "" : " amber") + '" data-act="' + (allOn ? "clearall" : "selectall") + '">' + (allOn ? "전체 해제" : "추천 코스 전체 선택") + '</button></div>';
+  h += '<div class="spots">';
+  var useCount = {};
+  region.spots.forEach(function (s) { s.g.forEach(function (gid) { useCount[gid] = (useCount[gid] || 0) + 1; }); });
+  region.spots.slice().sort(function (a, b) { return a.d - b.d || a.o - b.o; }).forEach(function (s) {
+    var on = !!state.checks[region.id + ":" + s.id];
+    var chips = "";
+    var total = 0;
+    s.g.forEach(function (gid) {
+      var g = region.groups[gid];
+      total += g.fare;
+      chips += '<span class="fare' + (g.fare === 0 ? " zero" : "") + (g.est ? " est" : "") + '">' + esc(g.label || (g.fare === 0 ? "0" : yenStr(g.fare))) + '</span>';
+      if (g.cov && useCount[gid] > 1) chips += '<span class="share">공유</span>';
+    });
+    h += '<div class="spot' + (on ? " on" : "") + '" data-act="toggle" data-spot="' + s.id + '" role="checkbox" aria-checked="' + on + '" tabindex="0">' +
+         '<div class="box" aria-hidden="true">' + (on ? "✓" : "") + '</div>' +
+         '<div><div class="spot-top"><span class="daytag">' + s.d + '일차</span><span class="spot-name">' + esc(s.name) + '</span></div>' +
+         '<div class="spot-meta">' + chips + '</div></div></div>';
+  });
+  h += '</div>';
+  return h;
+}
+
+function renderRoute(region, c) {
+  var picked = region.spots.filter(function (s) { return state.checks[region.id + ":" + s.id]; })
+    .sort(function (a, b) { return a.d - b.d || a.o - b.o; });
+  var h = '<h3>추천 동선 순서 <small>체크한 명소 ' + picked.length + '곳 · 일차·시간순</small></h3>';
+  if (!picked.length) return h + '<p class="verdict-sub" style="margin:0">체크한 명소가 없어요. 위 체크리스트에서 고르거나 "추천 코스 전체 선택"을 눌러 보세요.</p>';
+  var byDay = {};
+  picked.forEach(function (s) { (byDay[s.d] = byDay[s.d] || []).push(s); });
+  var n = 0;
+  Object.keys(byDay).sort(function (a, b) { return a - b; }).forEach(function (d) {
+    h += '<div class="route-day">' + d + '일차</div><ol class="route-list">';
+    byDay[d].forEach(function (s) {
+      n++;
+      var inner = '<span class="num">' + n + '</span><span class="rt">' + esc(s.name) + '</span>';
+      h += '<li><span class="route-static">' + inner + '</span></li>';
+    });
+    h += '</ol>';
+  });
+  return h;
+}
+
+function renderPasses(region, c) {
+  var pax = state.pax;
+  var h = '<h3>패스 전체 비교표 <small>1인 기준 절감액 = 패스 커버 합계 − 패스 가격 · × ' + pax + '명 = 총액</small></h3>';
+  if (!region.passes.length) return h + '<p class="verdict-sub" style="margin:0">이 지역은 적용 가능한 공식 교통패스가 없어요. 단품(①)과 렌터카(③)를 비교해 보세요.</p>';
+  var rows = c.passRows.slice().sort(function (a, b) {
+    if (a.dead !== b.dead) return a.dead ? 1 : -1;
+    if (a.eligible !== b.eligible) return a.eligible ? -1 : 1;
+    return b.savings - a.savings;
+  });
+  rows.forEach(function (r) {
+    var p = r.pass;
+    var isBest = c.best && r.pass.id === c.best.pass.id && c.verdict === "pass";
+    var cls = "pass" + (isBest ? " best" : "") + (r.dead ? " dead" : "");
+    h += '<div class="' + cls + '">';
+    h += '<div class="pass-top"><span class="pass-name">' + esc(p.name) +
+         (isBest ? '<span class="tag best">최적</span>' : "") +
+         (r.dead ? '<span class="tag dead">판매 종료</span>' : "") +
+         (!r.eligible && !r.dead ? '<span class="tag off">요일 해당 없음</span>' : "") +
+         '</span><span class="pass-price">' + (r.dead || p.price == null ? "—" : yenStr(p.price) + ' <small style="font-weight:600;color:#5c6d80">' + wonStr(p.price, c.rate) + '</small>') + '</span></div>';
+    h += '<div class="pass-sub">' + (p.days || 1) + '일권' + (p.short ? ' · ' + esc(p.short) : "") + ' · ' + esc(p.note) + '</div>';
+    if (!r.dead && r.eligible) {
+      if (c.subtotal === 0) {
+        h += '<div class="pass-res down">체크한 명소가 없으면 계산하지 않습니다</div>';
+      } else if (r.covered > 0) {
+        if (r.savings > 0) h += '<div class="pass-res up">1인 커버 ' + yenStr(r.covered) + ' → 패스가 ' + fmtNum(r.savings) + '엔(' + wonStr(r.savings, c.rate) + ') 이득 · ' + pax + '명 총 ' + wonStr(r.savings * pax, c.rate) + ' 절약</div>';
+        else if (r.savings === 0) h += '<div class="pass-res up">커버 ' + yenStr(r.covered) + ' → 단품과 동일</div>';
+        else h += '<div class="pass-res down">커버 ' + yenStr(r.covered) + ' → 패스가 ' + fmtNum(-r.savings) + '엔 더 비쌈</div>';
+      } else {
+        h += '<div class="pass-res down">이 체크 목록에서 커버하는 구간 없음</div>';
+      }
+    }
+    h += '</div>';
+  });
+  return h;
+}
+
+function renderNotes(region) {
+  var h = '<h3>이 지역 참고사항·출처</h3><ul class="notes">' + region.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>';
+  h += '<details class="src"><summary>공식 출처·확인 링크 보기</summary><ul>' +
+       region.sources.map(function (s) { return '<li>' + esc(s[0]) + ' — <a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[1]) + '</a></li>'; }).join("") +
+       '</ul></details>';
+  return h;
+}
+
+function el(id) { return document.getElementById(id); }
+
+function renderAll() {
+  var region = regionById(state.region);
+  state.isl = region.isl;
+  var days = state.days[region.id];
+  var sel = checkedSel(region);
+  var c = compute(region, sel, days, state.dayType, state.rate);
+  c.checkedCount = region.spots.filter(function (s) { return sel[s.id]; }).length;
+  var car = carCompute(region, sel, days, state.pax);
+  var cmp = compare3(region, sel, c, car, state.pax, state.rate);
+
+  el("nav").innerHTML = renderNav();
+  el("rateChip").textContent = "100엔 = " + fmtNum(state.rate) + "원";
+  el("summary").innerHTML = renderSummary(region, c, car, cmp);
+  el("controls").innerHTML = renderControls(region, c);
+  el("car").innerHTML = renderCar(region, c, car);
+  el("list").innerHTML = renderList(region, c);
+  el("route").innerHTML = renderRoute(region, c);
+  el("passes").innerHTML = renderPasses(region, c);
+  el("notes").innerHTML = renderNotes(region);
+  el("disclaimer").textContent = "요금·항공편 기준: 2026.12.30 조사(2026 동계 시각표 2026.10.25~2027.3.27). 렌터카 요금·유류비·통행료·주차비는 평균 기준 추정치이며 시기·업체·공항 픽업 등에 따라 달라집니다. '추정' 배지가 붙은 운임은 공식 확인을 못 한 값입니다. 패스 가격·포함 범위는 구매 전 각 공식 사이트에서 다시 확인하세요.";
+  el("foot").textContent = "환율 기본값 100엔 = " + RATE_DEFAULT + "원 · 휘발유 기본값 " + CAR.fuelDefault + "엔/L(2026.12 전국 평균) · 렌터카 1일 기본료는 Times/오릭스/토요타 2026 일반요금(경차 7,590·소형 8,580·세단 12,650~·미니밴 16,500엔) 기준 · 통행료는 대표 코스 추정";
+  return c;
+}
+
+/* ================= 이벤트 (위임) ================= */
+function onClick(e) {
+  var t = e.target;
+  var node = t && t.closest ? t.closest("[data-act]") : null;
+  if (!node) return;
+  var act = node.getAttribute("data-act");
+  var region = regionById(state.region);
+  if (act === "isl") {
+    state.isl = node.getAttribute("data-isl");
+    lsSet(K.isl, state.isl);
+    var fr = firstRegionOfIsland(state.isl);
+    state.region = fr.id;
+    lsSet(K.region, state.region);
+  } else if (act === "tab") {
+    state.region = node.getAttribute("data-region");
+    state.isl = regionById(state.region).isl;
+    lsSet(K.region, state.region); lsSet(K.isl, state.isl);
+  } else if (act === "pax") {
+    state.pax = parseInt(node.getAttribute("data-pax"), 10);
+    lsSet(K.pax, String(state.pax));
+  } else if (act === "days") {
+    var d = parseInt(node.getAttribute("data-days"), 10);
+    state.days[region.id] = d;
+    lsSet(K.days(region.id), String(d));
+  } else if (act === "daytype") {
+    state.dayType = node.getAttribute("data-v");
+    lsSet(K.daytype, state.dayType);
+  } else if (act === "carclass") {
+    state.carClass = node.getAttribute("data-cls");
+    lsSet(K.carClass, state.carClass);
+  } else if (act === "cdw") {
+    state.carCdw = !state.carCdw;
+    lsSet(K.carCdw, state.carCdw ? "1" : "0");
+  } else if (act === "hw") {
+    state.carHw = !state.carHw;
+    lsSet(K.carHw, state.carHw ? "1" : "0");
+  } else if (act === "kmreset") {
+    state.kmOv[region.id] = null; lsDel(K.kmOv(region.id));
+  } else if (act === "parkreset") {
+    state.parkOv[region.id] = null; lsDel(K.parkOv(region.id));
+  } else if (act === "toggle") {
+    var sid = node.getAttribute("data-spot");
+    var key = region.id + ":" + sid;
+    var now = !state.checks[key];
+    state.checks[key] = now;
+    lsSet(K.chk(region.id, sid), now ? "1" : "0");
+  } else if (act === "selectall" || act === "clearall") {
+    var v = act === "selectall";
+    region.spots.forEach(function (s) {
+      state.checks[region.id + ":" + s.id] = v;
+      lsSet(K.chk(region.id, s.id), v ? "1" : "0");
+    });
+  } else {
+    return;
+  }
+  renderAll();
+}
+
+function onInput(e) {
+  var t = e.target;
+  if (!t || !t.getAttribute) return;
+  var region = regionById(state.region);
+  if (t.id === "rate") {
+    var v = parseFloat(t.value);
+    if (!isFinite(v) || v <= 0) return;
+    state.rate = v; lsSet(K.rate, String(v));
+  } else {
+    var inp = t.getAttribute("data-inp");
+    if (!inp) return;
+    var n = parseFloat(t.value);
+    if (!isFinite(n) || n < 0) return;
+    if (inp === "km") { state.kmOv[region.id] = n; lsSet(K.kmOv(region.id), String(n)); }
+    else if (inp === "fuel") { if (n <= 0) return; state.fuel = n; lsSet(K.fuel, String(n)); }
+    else if (inp === "park") { state.parkOv[region.id] = n; lsSet(K.parkOv(region.id), String(n)); }
+    else return;
+  }
+  var id = t.id;
+  renderAll();
+  var again = el(id);
+  if (again) {
+    again.focus();
+    try { again.setSelectionRange(again.value.length, again.value.length); } catch (err) {}
+  }
+}
+
+function onKey(e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  var t = e.target;
+  if (t && t.getAttribute && t.getAttribute("data-act") === "toggle") {
+    e.preventDefault();
+    onClick({ target: t });
+  }
+}
+
+function boot() {
+  loadState();
+  document.addEventListener("click", onClick);
+  document.addEventListener("input", onInput);
+  document.addEventListener("keydown", onKey);
+  renderAll();
+}
+
+if (typeof document !== "undefined" && typeof window !== "undefined") {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+}
+
+</script>
+</body>
+</html>

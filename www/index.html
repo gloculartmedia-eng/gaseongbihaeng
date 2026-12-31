@@ -93,7 +93,7 @@ img,svg,canvas,video{max-width:100%}
 .bar-row.best .bar-fill.b{background:linear-gradient(90deg,#f6a723,#ffcf6b)}
 .bar-row.best .bar-fill.c{background:linear-gradient(90deg,#1d6b4c,#3f9f77)}
 .bar-row.best .bar-fill.a{background:#5f7f9f}
-.bar-row.na .bar-top b{color:#9aabbb}
+.bar-row.na .bar-top b{color:#5c6d80}
 .bar-note{font-size:11.5px; color:var(--muted); line-height:1.4}
 .bar-note .win{color:#1d6b4c}
 .breakeven{margin:8px 0 2px; padding:8px 10px; border-radius:11px; background:#eef6f1; color:#1d5238; font-size:12.5px; line-height:1.45}
@@ -131,7 +131,7 @@ img,svg,canvas,video{max-width:100%}
 .chip:active{transform:scale(.98)}
 .car-inputs{display:grid; grid-template-columns:minmax(0,1fr); gap:9px; margin:8px 0; min-width:0}
 .ci label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px}
-.ci label em{font-style:normal; font-size:10.5px; font-weight:800; color:#2f7d5b; background:var(--car-bg); padding:1px 6px; border-radius:5px; margin-left:4px}
+.ci label em{font-style:normal; font-size:10.5px; font-weight:800; color:#1f6b4d; background:var(--car-bg); padding:1px 6px; border-radius:5px; margin-left:4px}
 .ci-row{display:flex; flex-wrap:wrap; align-items:center; gap:7px; min-width:0}
 .ci-row input{flex:1 1 110px; width:auto; min-width:0; max-width:100%; min-height:44px; border-radius:11px; border:1px solid var(--line); background:var(--soft); padding:8px 11px; font-size:16px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; font-family:inherit}
 .ci-hint{font-size:11.5px; color:var(--muted); white-space:nowrap; min-width:0; max-width:100%}
@@ -166,7 +166,9 @@ img,svg,canvas,video{max-width:100%}
 .fare{font-weight:700; color:#7a4b00; background:#fff1d6; padding:2px 7px; border-radius:8px; font-variant-numeric:tabular-nums; white-space:nowrap}
 .fare.zero{color:#4a6076; background:var(--soft)}
 .fare.est::after{content:" 추정"; font-weight:600; font-size:11px; color:#9a6b00}
-.share{font-size:11.5px; color:#5c6d80}
+.share{display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:6px; background:#e7eef6; color:#33495f; white-space:nowrap; cursor:help}
+.share-legend{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; margin:10px 0 0; padding:8px 10px; border-radius:10px; background:var(--soft); font-size:11.5px; color:#42566c; line-height:1.45}
+.share-legend b{font-weight:800; color:var(--ink)}
 
 /* route */
 .route-list{list-style:none; margin:0; padding:0; display:grid; gap:6px}
@@ -192,8 +194,12 @@ img,svg,canvas,video{max-width:100%}
 .tag{display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:6px; margin-left:5px; vertical-align:1px}
 .tag.best{background:var(--amber); color:var(--amber-ink)}
 .tag.est{background:var(--warn-bg); color:var(--warn)}
-.tag.dead{background:#e6ebf1; color:#647689}
-.tag.off{background:#eef2f6; color:#71849a}
+.tag.dead{background:#e6ebf1; color:#3f5368}
+.tag.off{background:#eef2f6; color:#4a5f75}
+.verdict-chips{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 6px}
+.est-chip{display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--warn-bg); color:var(--warn); border:1px solid #efd08f; white-space:nowrap}
+.inp-err{display:none; flex:1 1 100%; font-size:11.5px; font-weight:700; color:#a23a24; line-height:1.4; margin-top:1px}
+.inp-err.show{display:block}
 
 /* notes */
 .notes{margin:0; padding-left:18px; font-size:13px; color:#354a60; display:grid; gap:4px}
@@ -456,7 +462,7 @@ var DATA_V1 = {
         "JR Tokyo Wide Pass 16,000엔은 3일권. 이 코스의 JR 이용액(약 5,000엔)만으로는 이득이 안 됩니다(닛코·후지 등 다른 외곽 여행을 겹칠 때 유리)."
       ],
       sources: [
-        ["茨城交通 — 水戸漫遊1日フリーきっぷ 500엔 (水戸駅~偕楽園 왕복 540엔)", "http://www.ibako.co.jp/regular/ticket/mito-free.html"],
+        ["茨城交通 — 水戸漫遊1日フリーきっぷ 500엔 (水戸駅~偕楽園 왕복 540엔)", "https://www.ibako.co.jp/regular/ticket/mito-free.html"],
         ["茨城空港 — 東京方面 버스 2,200엔", "https://www.ibaraki-airport.net/access/bus/tokyo/"],
         ["茨城空港 — 水戸方面 버스 1,500엔", "https://www.ibaraki-airport.net/access/bus/mito/"],
         ["Japan Guide — JR Tokyo Wide Pass 3일 16,000엔 (2026)", "https://www.japan-guide.com/e/e2361_06.html"],
@@ -899,7 +905,7 @@ var NEWREGIONS = [
     ],
     sources: [
       ["伊予鉄 — 松山空港リムジンバス 運賃 1,200엔", "https://www.iyotetsu.co.jp/railbus/limousine/airport/"],
-      ["伊予鉄 — 道後までのアクセス (市内電車 250엔)", "http://www.iyotetsu.co.jp/railbus/guide/dogo.html"],
+      ["伊予鉄 — 道後までのアクセス (市内電車 250엔)", "https://www.iyotetsu.co.jp/railbus/guide/dogo.html"],
       ["JR四国 — ALL SHIKOKU Rail Pass 3일 15,000/7일 23,000엔", "https://shikoku-railwaytrip.com/pass-information/"]
     ]
   },
@@ -972,7 +978,7 @@ var NEWREGIONS = [
     sources: [
       ["福岡市地下鉄 — 1日乗車券 640엔", "https://subway.city.fukuoka.lg.jp/fare/card/oneday.php?lan=ja"],
       ["福岡市地下鉄 — 普通券 運賃表 (260엔 등)", "https://subway.city.fukuoka.lg.jp/fare/futuken/"],
-      ["西鉄 — 鉄道運賃改定 (2026.4.1, 天神~太宰府 480엔)", "http://www.nishitetsu.jp/train/2026_unchin-kaitei-ninka/"],
+      ["西鉄 — 鉄道運賃改定 (2026.4.1, 天神~太宰府 480엔)", "https://www.nishitetsu.jp/train/2026_unchin-kaitei-ninka/"],
       ["JR九州 — JR KYUSHU RAIL PASS (북큐슈 3일 15,000엔)", "https://www.jrkyushu.co.jp/english/railpass/railpass.html"]
     ]
   },
@@ -1612,7 +1618,7 @@ function carCompute(region, sel, tripDays, pax) {
 /* 3자 비교 */
 function compare3(region, sel, c, car, pax, rate) {
   var single = c.subtotal * pax;
-  var passPer = (c.best && c.best.eligible) ? c.best.passTotal : null;
+  var passPer = (c.best && c.best.eligible && c.best.covered > 0) ? c.best.passTotal : null;
   var passTot = passPer != null ? passPer * pax : null;
   var transitPer = (passPer != null) ? Math.min(c.subtotal, passPer) : c.subtotal;
   var transitTot = transitPer * pax;
@@ -1665,10 +1671,27 @@ function renderSummary(region, c, car, cmp) {
        '<span class="badge code">✈ ' + region.code + '</span></div>';
   h += '<div class="sum-heading"><h2>' + region.emoji + ' ' + esc(region.name) + '</h2><p class="sum-from">' + esc(region.from) + '</p></div>';
 
-  if (c.subtotal === 0 && car.total <= 0) {
+  /* 0곳 체크: 계산하지 않음 — ②·③에 옛 가격이 남지 않도록 '—'로 표시 */
+  if (!c.checkedCount) {
     h += '<div class="verdict">명소를 체크해 보세요</div><p class="verdict-sub">체크한 명소가 없으면 교통비를 계산하지 않습니다.</p>';
+    var zeroRows = [
+      { name: '① 대중교통 단품', cls: 'a' },
+      { name: '② 교통패스', cls: 'b' },
+      { name: '③ 렌터카 (차량+보험+유류+통행료+주차)', cls: 'c' }
+    ];
+    h += '<div class="bars three">';
+    zeroRows.forEach(function (row) {
+      h += '<div class="bar-row na"><div class="bar-top"><span class="bl">' + row.name + '</span><b>—</b></div>' +
+           '<div class="bar-track"><div class="bar-fill ' + row.cls + '" style="width:0%"></div></div>' +
+           '<div class="bar-note">명소 선택 후 계산</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="sum-line"><span>체크한 명소</span><span><b>0곳</b> · 여행 <b>' + c.tripDays + '일</b>' + (region.id === "sapporo" ? (c.dayType === "holiday" ? " · 주말·공휴일" : " · 평일") : "") + '</span></div>';
     return h;
   }
+
+  var hasEst = Object.keys(c.active).some(function (gid) { return c.active[gid].est; });
+  var bestPass = (c.best && c.best.eligible && c.best.covered > 0) ? c.best : null;
 
   /* verdict */
   if (cmp.winner === "car") {
@@ -1680,6 +1703,7 @@ function renderSummary(region, c, car, cmp) {
   } else {
     h += '<div class="verdict">명소를 체크해 보세요</div>';
   }
+  if (hasEst) h += '<div class="verdict-chips"><span class="est-chip">추정 운임 포함</span></div>';
   var sub = state.pax + "명 기준";
   if (c.subtotal > 0) {
     var bestTot = cmp.winner === "car" ? cmp.car : (cmp.winner === "pass" ? cmp.pass : cmp.single);
@@ -1697,7 +1721,7 @@ function renderSummary(region, c, car, cmp) {
   var maxV = Math.max(cmp.single, cmp.pass || 0, cmp.car, 1);
   var rows = [
     { key: "single", name: "① 대중교통 단품", tot: cmp.single, cls: "a", note: "1인 " + yenStr(c.subtotal) + " × " + pax + "명" },
-    { key: "pass", name: "② 최적 교통패스", tot: cmp.pass, cls: "b", note: (c.best ? (c.best.eligible ? (c.best.savings > 0 ? c.best.pass.name + " 적용" : c.best.pass.name + " — 단품보다 비쌈") : "해당 패스 없음") : "패스 없음") },
+    { key: "pass", name: bestPass ? "② 최적 교통패스" : "② 적용 가능한 패스 없음", tot: bestPass ? cmp.pass : null, cls: "b", note: bestPass ? (c.best.savings > 0 ? c.best.pass.name + " 적용" : c.best.pass.name + " — 단품보다 비쌈") : (c.best && c.best.eligible ? "커버하는 구간 없음" : "패스 없음") },
     { key: "car", name: "③ 렌터카 (차량+보험+유류+통행료+주차)", tot: cmp.car, cls: "c", note: "1인 " + yenStr(cmp.car / pax) + " · " + esc(car.cls.name) }
   ];
   h += '<div class="bars three">';
@@ -1725,8 +1749,10 @@ function renderSummary(region, c, car, cmp) {
   /* 요약 줄 */
   h += '<div class="sum-line"><span>체크한 명소</span><span><b>' + c.checkedCount + '곳</b> · 여행 <b>' + c.tripDays + '일</b>' + (region.id === "sapporo" ? (c.dayType === "holiday" ? " · 주말·공휴일" : " · 평일") : "") + '</span></div>';
   h += '<div class="sum-line"><span>① 단품 합계</span><span><b>' + yenStr(cmp.single) + '</b> · 1인 ' + yenStr(c.subtotal) + '</span></div>';
-  if (c.best && c.best.eligible) {
-    h += '<div class="sum-line"><span>② 패스 최적: ' + esc(c.best.pass.name) + '</span><span><b>' + yenStr(cmp.pass) + '</b> · 1인 ' + yenStr(c.best.passTotal) + (c.best.savings > 0 ? ' (−' + fmtNum(c.best.savings) + ')' : ' (+' + fmtNum(-c.best.savings) + ')') + '</span></div>';
+  if (bestPass) {
+    h += '<div class="sum-line"><span>② 패스 최적: ' + esc(bestPass.pass.name) + '</span><span><b>' + yenStr(cmp.pass) + '</b> · 1인 ' + yenStr(bestPass.passTotal) + (bestPass.savings > 0 ? ' (−' + fmtNum(bestPass.savings) + ')' : ' (+' + fmtNum(-bestPass.savings) + ')') + '</span></div>';
+  } else {
+    h += '<div class="sum-line"><span>② 적용 가능한 패스 없음</span><span>—</span></div>';
   }
   h += '<div class="sum-line"><span>③ 렌터카 내역</span><span>차량+보험 ' + yenStr(car.rent) + ' · 유류 ' + yenStr(car.fuel) + ' · 통행료 ' + yenStr(car.toll) + ' · 주차 ' + yenStr(car.park) + '</span></div>';
   return h;
@@ -1747,7 +1773,7 @@ function renderControls(region, c) {
   }
   h += '<div><div class="ctrl-label">환율 (100엔 = ? 원)</div><div class="rate-row">' +
        '<input id="rate" type="number" inputmode="decimal" min="1" step="0.01" value="' + c.rate + '" aria-label="100엔당 원화 환율">' +
-       '<span>원 / 100엔</span></div></div>';
+       '<span>원 / 100엔</span><span class="inp-err" id="err-rate" role="status" aria-live="polite"></span></div></div>';
   h += '</div>';
   return h;
 }
@@ -1778,12 +1804,12 @@ function renderCar(region, c, car) {
   h += '<div class="car-inputs">';
   h += '<div class="ci"><label for="inpKm">총 주행거리 (km)' + (car.kmOverridden ? ' <em>수정됨</em>' : ' <em>자동</em>') + '</label>' +
        '<div class="ci-row"><input id="inpKm" data-inp="km" type="number" inputmode="numeric" min="0" step="1" value="' + Math.round(car.km) + '" aria-label="예상 총 주행거리 km">' +
-       (car.kmOverridden ? '<button class="mini" data-act="kmreset">자동값 ' + Math.round(car.autoKm) + 'km</button>' : '<span class="ci-hint">체크 명소 기준 자동</span>') + '</div></div>';
+       (car.kmOverridden ? '<button class="mini" data-act="kmreset">자동값 ' + Math.round(car.autoKm) + 'km</button>' : '<span class="ci-hint">체크 명소 기준 자동</span>') + '<span class="inp-err" id="err-km" role="status" aria-live="polite"></span></div></div>';
   h += '<div class="ci"><label for="inpFuel">휘발유 가격 (¥/L)</label>' +
-       '<div class="ci-row"><input id="inpFuel" data-inp="fuel" type="number" inputmode="numeric" min="1" step="1" value="' + Math.round(state.fuel) + '" aria-label="휘발유 가격 엔/L"><span class="ci-hint">2026.12 전국 평균 175엔</span></div></div>';
+       '<div class="ci-row"><input id="inpFuel" data-inp="fuel" type="number" inputmode="numeric" min="1" step="1" value="' + Math.round(state.fuel) + '" aria-label="휘발유 가격 엔/L"><span class="ci-hint">2026.12 전국 평균 175엔</span><span class="inp-err" id="err-fuel" role="status" aria-live="polite"></span></div></div>';
   h += '<div class="ci"><label for="inpPark">주차비 합계 (¥)' + (car.parkOverridden ? ' <em>수정됨</em>' : ' <em>자동</em>') + '</label>' +
        '<div class="ci-row"><input id="inpPark" data-inp="park" type="number" inputmode="numeric" min="0" step="100" value="' + Math.round(car.park) + '" aria-label="주차비 합계 엔">' +
-       (car.parkOverridden ? '<button class="mini" data-act="parkreset">자동값 ' + yenStr(car.autoPark) + '</button>' : '<span class="ci-hint">명소별 예상 주차비 합</span>') + '</div></div>';
+       (car.parkOverridden ? '<button class="mini" data-act="parkreset">자동값 ' + yenStr(car.autoPark) + '</button>' : '<span class="ci-hint">명소별 예상 주차비 합</span>') + '<span class="inp-err" id="err-park" role="status" aria-live="polite"></span></div></div>';
   h += '</div>';
 
   h += '<div class="car-break">';
@@ -1804,6 +1830,7 @@ function renderList(region, c) {
           '<button class="btn' + (allOn ? "" : " amber") + '" data-act="' + (allOn ? "clearall" : "selectall") + '">' + (allOn ? "전체 해제" : "추천 코스 전체 선택") + '</button></div>';
   h += '<div class="spots">';
   var useCount = {};
+  var shareAny = false;
   region.spots.forEach(function (s) { s.g.forEach(function (gid) { useCount[gid] = (useCount[gid] || 0) + 1; }); });
   region.spots.slice().sort(function (a, b) { return a.d - b.d || a.o - b.o; }).forEach(function (s) {
     var on = !!state.checks[region.id + ":" + s.id];
@@ -1813,7 +1840,7 @@ function renderList(region, c) {
       var g = region.groups[gid];
       total += g.fare;
       chips += '<span class="fare' + (g.fare === 0 ? " zero" : "") + (g.est ? " est" : "") + '">' + esc(g.label || (g.fare === 0 ? "0" : yenStr(g.fare))) + '</span>';
-      if (g.cov && useCount[gid] > 1) chips += '<span class="share">공유</span>';
+      if (g.cov && useCount[gid] > 1) { shareAny = true; chips += '<span class="share" title="같은 노선·지역 묶음은 1회 왕복으로 계산">공유</span>'; }
     });
     h += '<div class="spot' + (on ? " on" : "") + '" data-act="toggle" data-spot="' + s.id + '" role="checkbox" aria-checked="' + on + '" tabindex="0">' +
          '<div class="box" aria-hidden="true">' + (on ? "✓" : "") + '</div>' +
@@ -1821,6 +1848,7 @@ function renderList(region, c) {
          '<div class="spot-meta">' + chips + '</div></div></div>';
   });
   h += '</div>';
+  if (shareAny) h += '<p class="share-legend"><span class="share" title="같은 노선·지역 묶음은 1회 왕복으로 계산">공유</span><span>같은 노선·지역 묶음은 <b>1회 왕복</b>으로 계산합니다. 명소가 여러 곳·여러 날에 걸쳐 있어도 같은 묶음이면 왕복 운임을 한 번만 셉니다.</span></p>';
   return h;
 }
 
@@ -1972,22 +2000,32 @@ function onClick(e) {
   renderAll();
 }
 
+function showErr(kind, msg) {
+  var e = el("err-" + kind);
+  if (!e) return;
+  e.textContent = msg;
+  e.className = "inp-err show";
+}
+
 function onInput(e) {
   var t = e.target;
   if (!t || !t.getAttribute) return;
   var region = regionById(state.region);
   if (t.id === "rate") {
     var v = parseFloat(t.value);
-    if (!isFinite(v) || v <= 0) return;
+    if (!isFinite(v) || v <= 0) { showErr("rate", "1 이상의 숫자를 입력하세요. 입력칸을 벗어나면 이전 값으로 되돌립니다."); return; }
     state.rate = v; lsSet(K.rate, String(v));
   } else {
     var inp = t.getAttribute("data-inp");
     if (!inp) return;
     var n = parseFloat(t.value);
-    if (!isFinite(n) || n < 0) return;
-    if (inp === "km") { state.kmOv[region.id] = n; lsSet(K.kmOv(region.id), String(n)); }
-    else if (inp === "fuel") { if (n <= 0) return; state.fuel = n; lsSet(K.fuel, String(n)); }
-    else if (inp === "park") { state.parkOv[region.id] = n; lsSet(K.parkOv(region.id), String(n)); }
+    if (!isFinite(n) || n < 0) { showErr(inp, "0 이상의 숫자를 입력하세요. 입력칸을 벗어나면 이전 값으로 되돌립니다."); return; }
+    if (inp === "km") { n = Math.round(n); state.kmOv[region.id] = n; lsSet(K.kmOv(region.id), String(n)); }
+    else if (inp === "fuel") {
+      if (n <= 0) { showErr("fuel", "1 이상의 숫자를 입력하세요. 입력칸을 벗어나면 이전 값으로 되돌립니다."); return; }
+      n = Math.max(1, Math.round(n)); state.fuel = n; lsSet(K.fuel, String(n));
+    }
+    else if (inp === "park") { n = Math.round(n); state.parkOv[region.id] = n; lsSet(K.parkOv(region.id), String(n)); }
     else return;
   }
   var id = t.id;
@@ -1996,6 +2034,38 @@ function onInput(e) {
   if (again) {
     again.focus();
     try { again.setSelectionRange(again.value.length, again.value.length); } catch (err) {}
+  }
+}
+
+/* 입력칸을 벗어났을 때: 잘못된 값이면 계산 상태의 유효값으로 되돌리고 안내를 남긴다 */
+function onFocusOut(e) {
+  var t = e.target;
+  if (!t || !t.id) return;
+  var region = regionById(state.region);
+  if (t.id === "rate") {
+    var v = parseFloat(t.value);
+    if (!isFinite(v) || v <= 0) {
+      t.value = String(state.rate);
+      showErr("rate", "1 이상의 숫자가 아니라서 이전 값 " + fmtNum(state.rate) + "원으로 되돌렸습니다.");
+    }
+  } else if (t.id === "inpFuel") {
+    var fv = parseFloat(t.value);
+    if (!isFinite(fv) || fv <= 0) {
+      t.value = String(Math.round(state.fuel));
+      showErr("fuel", "1 이상의 숫자가 아니라서 이전 값 " + fmtNum(state.fuel) + "엔으로 되돌렸습니다.");
+    }
+  } else if (t.id === "inpKm" || t.id === "inpPark") {
+    var kv = parseFloat(t.value);
+    if (!isFinite(kv) || kv < 0) {
+      var car = carCompute(region, checkedSel(region), state.days[region.id], state.pax);
+      if (t.id === "inpKm") {
+        t.value = String(Math.round(car.km));
+        showErr("km", "0 이상의 숫자가 아니라서 이전 값 " + fmtNum(car.km) + "km로 되돌렸습니다.");
+      } else {
+        t.value = String(Math.round(car.park));
+        showErr("park", "0 이상의 숫자가 아니라서 이전 값 " + yenStr(car.park) + "으로 되돌렸습니다.");
+      }
+    }
   }
 }
 
@@ -2012,6 +2082,7 @@ function boot() {
   loadState();
   document.addEventListener("click", onClick);
   document.addEventListener("input", onInput);
+  document.addEventListener("focusout", onFocusOut);
   document.addEventListener("keydown", onKey);
   renderAll();
 }
